@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Žodžiai — Learn Lithuanian</title>
+<meta name="theme-color" content="#FDB913">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Žodžiai">
+<style>
+:root{--bg:#faf7f0;--sf:#fff;--sf2:#f3efe4;--ink:#1f2937;--mut:#6b7280;--ln:#e6e0d2;--y:#fdb913;--gr:#006a44;--rd:#c1272d;
+--ok:#15803d;--okb:#dcfce7;--bad:#b91c1c;--badb:#fee2e2;--al:#b45309;--alb:#fef3c7;--sel:#2563eb;--selb:#dbeafe;
+--p-noun:#1f2937;--p-verb:#dc2626;--p-adj:#1e40af;--p-adv:#ea580c;--p-pron:#7e22ce;--p-dem:#0284c7;--p-q:#4f46e5;--p-prep:#15803d;--p-conj:#db2777;--p-num:#92400e;--p-part:#0f766e;--p-int:#b45309;--p-onom:#a16207;--p-phr:#64748b;
+--gm:#2563eb;--gf:#e11d48;--b0:#ef4444;--b1:#f97316;--b2:#eab308;--b3:#84cc16;--b4:#22c55e;--b5:#0ea5e9;--bn:#cbd5e1;
+--sh:0 1px 2px rgba(0,0,0,.06),0 6px 18px rgba(0,0,0,.06);--r:16px}
+:root[data-dark]{--bg:#14161a;--sf:#1d2026;--sf2:#262a31;--ink:#eceff3;--mut:#9aa3af;--ln:#343944;--ok:#4ade80;--okb:#12301f;--bad:#f87171;--badb:#3a1717;--al:#fbbf24;--alb:#3a2c0e;--sel:#60a5fa;--selb:#1b2c47;
+--p-noun:#e5e7eb;--p-verb:#f87171;--p-adj:#60a5fa;--p-adv:#fb923c;--p-pron:#c084fc;--p-dem:#38bdf8;--p-q:#a5b4fc;--p-prep:#4ade80;--p-conj:#f472b6;--p-num:#d6a77a;--p-part:#2dd4bf;--p-int:#fbbf24;--p-onom:#fde047;--p-phr:#94a3b8;--gm:#60a5fa;--gf:#fb7185;--bn:#475569;--sh:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.3)}
+.pos-noun{--c:var(--p-noun)}.pos-verb{--c:var(--p-verb)}.pos-adj{--c:var(--p-adj)}.pos-adv{--c:var(--p-adv)}.pos-pron{--c:var(--p-pron)}.pos-dem{--c:var(--p-dem)}.pos-q{--c:var(--p-q)}.pos-prep{--c:var(--p-prep)}.pos-conj{--c:var(--p-conj)}.pos-num{--c:var(--p-num)}.pos-part{--c:var(--p-part)}.pos-int{--c:var(--p-int)}.pos-onom{--c:var(--p-onom)}.pos-phr{--c:var(--p-phr)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+button,input,textarea,select{font:inherit;color:inherit}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--ln);padding-top:env(safe-area-inset-top)}
+.flag{height:5px;background:linear-gradient(180deg,var(--y) 0 33%,var(--gr) 33% 66%,var(--rd) 66%)}
+.hbar{max-width:760px;margin:auto;display:flex;align-items:center;gap:8px;padding:10px 14px}
+.hbar h1{font-size:1.15rem;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icon-btn{border:1px solid var(--ln);background:var(--sf);border-radius:12px;min-width:42px;height:42px;cursor:pointer;font-size:1.1rem}
+main{max-width:760px;margin:auto;padding:14px 14px calc(40px + env(safe-area-inset-bottom))}
+.panel{background:var(--sf);border:1px solid var(--ln);border-radius:var(--r);padding:16px;margin-bottom:14px;box-shadow:var(--sh)}
+.panel h3{margin:0 0 10px;font-size:1rem}
+.mut{color:var(--mut)}small{font-size:.82rem}
+.stat-row{display:flex;gap:10px;text-align:center}
+.stat-row>div{flex:1;background:var(--sf2);border-radius:12px;padding:10px 4px}
+.stat-row b{display:block;font-size:1.6rem;line-height:1.1}.stat-row span{font-size:.78rem;color:var(--mut)}
+.mbar{display:flex;height:12px;border-radius:99px;overflow:hidden;margin:14px 0 6px;background:var(--sf2)}
+.mbar i{display:block}
+.b0{background:var(--b0)}.b1{background:var(--b1)}.b2{background:var(--b2)}.b3{background:var(--b3)}.b4{background:var(--b4)}.b5{background:var(--b5)}.bnew{background:var(--bn)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.76rem;color:var(--mut)}
+.legend span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;background:var(--d)}
+.seg{display:flex;background:var(--sf2);border-radius:12px;padding:3px;margin-bottom:10px}
+.seg button{flex:1;border:0;background:none;padding:8px 4px;border-radius:9px;cursor:pointer;font-size:.9rem}
+.seg button.on{background:var(--sf);box-shadow:var(--sh);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:5px;border:1.5px solid var(--c,var(--ln));color:var(--c,var(--ink));border-radius:99px;padding:2px 10px;font-size:.8rem;font-weight:600;background:var(--sf)}
+.chip i{font-style:normal}
+button.chip{cursor:pointer;opacity:.45}button.chip.on{opacity:1;background:color-mix(in srgb,var(--c) 12%,var(--sf))}
+.g-m{--c:var(--gm)}.g-f{--c:var(--gf)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.tile{border:1px solid var(--ln);background:var(--sf);border-radius:var(--r);padding:16px 12px;text-align:left;cursor:pointer;box-shadow:var(--sh);border-top:5px solid var(--c)}
+.tile b{display:block;font-size:1.02rem}.tile span{font-size:.8rem;color:var(--mut)}.tile em{font-style:normal;font-size:1.5rem}
+.banner{background:var(--alb);border:1px solid var(--al);color:var(--ink);border-radius:12px;padding:10px 14px;margin-bottom:14px;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--ln);background:var(--sf);border-radius:12px;padding:10px 16px;cursor:pointer;font-weight:600;min-height:44px}
+.btn.pri{background:var(--gr);border-color:var(--gr);color:#fff}
+.btn.wide{width:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sub{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;color:var(--mut);font-size:.9rem}
+/* flashcard */
+.card-wrap{perspective:1400px}
+.card{position:relative;height:360px;transition:transform .5s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d;cursor:pointer}
+.card.flipped{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--sf);border:1px solid var(--ln);border-radius:20px;box-shadow:var(--sh);border-top:8px solid var(--c,var(--ln));display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto}
+.face.back{transform:rotateY(180deg);background:var(--sf)}
+.face-in{text-align:center;width:100%}
+.side-lbl{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+.big{font-size:2.2rem;font-weight:700;line-height:1.2;margin:12px 0;word-break:break-word}
+.big.en{font-weight:600}
+.forms{display:grid;gap:6px;margin:10px auto 0;max-width:360px;text-align:left}
+.forms div{display:flex;justify-content:space-between;gap:10px;background:var(--sf2);border-radius:10px;padding:6px 12px;border-left:4px solid var(--c)}
+.forms span{color:var(--mut);font-size:.85rem}.forms b{font-size:1.1rem}
+.guess{color:var(--al);font-size:.8rem;margin:6px 0 0;text-align:center}
+.hint{text-align:center;color:var(--mut);font-size:.85rem;margin:8px 0}
+.grades{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.grades.hide{visibility:hidden}
+.gbtn{border:0;border-radius:14px;padding:10px 4px;cursor:pointer;color:#fff;font-weight:700;min-height:56px}
+.gbtn small{display:block;font-weight:500;opacity:.9;font-size:.72rem}
+.g0{background:#dc2626}.g1{background:#ea580c}.g2{background:#16a34a}.g3{background:#2563eb}
+.spk{border:0;background:none;cursor:pointer;font-size:1.3rem;vertical-align:middle;display:none}
+.has-voice .spk{display:inline}
+/* match */
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mcol{display:flex;flex-direction:column;gap:8px}
+.mt{border:2px solid var(--ln);border-left:6px solid var(--c);background:var(--sf);border-radius:12px;padding:12px 10px;min-height:56px;cursor:pointer;font-weight:600;text-align:left;transition:transform .15s,opacity .4s}
+.mt.lt{font-size:1.08rem}
+.mt.sel{border-color:var(--sel);background:var(--selb);transform:scale(1.02)}
+.mt.ok{border-color:var(--ok);background:var(--okb)}
+.mt.bad{border-color:var(--bad);background:var(--badb);animation:shake .35s}
+.mt.done{opacity:.25;pointer-events:none}
+@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+@keyframes pop{0%{transform:scale(.9);opacity:0}100%{transform:none;opacity:1}}
+/* write */
+.prompt{text-align:center;border-top:8px solid var(--c)}
+.ans{width:100%;font-size:1.4rem;padding:12px 14px;border-radius:12px;border:2px solid var(--ln);background:var(--sf);outline:none}
+.ans:focus{border-color:var(--sel)}
+.ltkeys{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0;justify-content:center}
+.ltkeys button{width:40px;height:44px;border-radius:10px;border:1px solid var(--ln);background:var(--sf2);font-size:1.2rem;cursor:pointer}
+.fb{border-radius:14px;padding:12px 14px;margin-top:12px;animation:pop .2s}
+.fb.ok{background:var(--okb);border:2px solid var(--ok)}.fb.bad{background:var(--badb);border:2px solid var(--bad)}.fb.al{background:var(--alb);border:2px solid var(--al)}
+.fb h4{margin:0 0 4px;font-size:1.1rem}
+.fb.ok h4{color:var(--ok)}.fb.bad h4{color:var(--bad)}.fb.al h4{color:var(--al)}
+.grades3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+/* quiz */
+.timer{height:8px;background:var(--sf2);border-radius:99px;overflow:hidden;margin-bottom:12px}
+.timer i{display:block;height:100%;background:var(--y);width:100%}
+.opts{display:grid;gap:8px}
+.opt{border:2px solid var(--ln);background:var(--sf);border-radius:14px;padding:14px;font-size:1.1rem;font-weight:600;cursor:pointer;text-align:left;min-height:56px}
+.opt.ok{border-color:var(--ok);background:var(--okb)}.opt.bad{border-color:var(--bad);background:var(--badb)}
+.opt::before{content:attr(data-n);display:inline-block;width:1.6em;color:var(--mut);font-weight:500}
+/* scramble */
+.slots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:14px 0;min-height:54px}
+.slot,.ltile{width:44px;height:52px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:700}
+.slot{border:2px dashed var(--ln);background:var(--sf2);cursor:pointer}
+.slot.f{border:2px solid var(--c);background:var(--sf)}
+.slots.ok .slot{border-color:var(--ok);background:var(--okb)}.slots.bad{animation:shake .35s}.slots.bad .slot{border-color:var(--bad)}
+.tilebank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.ltile{border:1px solid var(--ln);background:var(--sf);box-shadow:var(--sh);cursor:pointer}
+.ltile.used{visibility:hidden}
+/* word list */
+.wrow{border-left:5px solid var(--c);background:var(--sf);border-radius:10px;padding:8px 12px;margin-bottom:6px;cursor:pointer;border-top:1px solid var(--ln);border-right:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+.wrow .top{display:flex;gap:10px;align-items:baseline}
+.wrow .lt{font-weight:700;font-size:1.05rem}
+.wrow .en{color:var(--mut);margin-left:auto;text-align:right}
+.dot{width:11px;height:11px;border-radius:50%;flex:none;align-self:center}
+.wx{margin-top:8px}
+.wx .row button{flex:1}
+.ghdr{margin:16px 0 6px;font-weight:700;color:var(--c);display:flex;gap:6px;align-items:center}
+.inp{width:100%;padding:10px 12px;border:1px solid var(--ln);border-radius:10px;background:var(--sf)}
+textarea.inp{min-height:260px;font-family:ui-monospace,Consolas,monospace;font-size:.95rem;line-height:1.55}
+pre.help{background:var(--sf2);padding:10px 12px;border-radius:10px;white-space:pre-wrap;font-size:.86rem;margin:8px 0}
+details summary{cursor:pointer;font-weight:600}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;z-index:20;font-weight:600;max-width:90vw;animation:pop .2s}
+.toast.bad{background:var(--bad);color:#fff}
+.result{text-align:center}.result .big{font-size:3rem}
+.empty{text-align:center;color:var(--mut);padding:30px 10px}
+.pcgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
+.pcrow{display:flex;align-items:center;gap:8px}.pcrow .chip{flex:1}.pcrow input{width:80px}
+label input[type=number]{margin-left:4px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header><div class="flag"></div><div class="hbar">
+  <button class="icon-btn" id="back" data-act="go" data-to="home" aria-label="Home">←</button>
+  <h1 id="title">Žodžiai</h1>
+  <button class="icon-btn" data-act="go" data-to="settings" aria-label="Settings">⚙️</button>
+</div></header>
+<main id="main"></main>
+<script src="lexicon.js"></script>
+<script>
+'use strict';
+/* ============================== BUILT-IN VOCABULARY ============================== */
+const CORE={
+verb:`būti|yra|buvo|to be
+turėti|turi|turėjo|to have
+eiti|eina|ėjo|to go (on foot) / to walk
+daryti|daro|darė|to do / to make
+galėti|gali|galėjo|can / to be able to
+norėti|nori|norėjo|to want
+žinoti|žino|žinojo|to know
+sakyti|sako|sakė|to say
+matyti|mato|matė|to see
+duoti|duoda|davė|to give
+imti|ima|ėmė|to take
+kalbėti|kalba|kalbėjo|to speak / to talk
+gyventi|gyvena|gyveno|to live
+dirbti|dirba|dirbo|to work
+valgyti|valgo|valgė|to eat
+gerti|geria|gėrė|to drink
+mylėti|myli|mylėjo|to love
+žiūrėti|žiūri|žiūrėjo|to look / to watch
+važiuoti|važiuoja|važiavo|to go (by vehicle) / to ride
+ateiti|ateina|atėjo|to come
+rašyti|rašo|rašė|to write
+skaityti|skaito|skaitė|to read
+mokytis|mokosi|mokėsi|to learn / to study
+suprasti|supranta|suprato|to understand
+reikėti|reikia|reikėjo|to need / to be necessary`,
+adj:`geras|geresnis|geriausias|good
+blogas|blogesnis|blogiausias|bad
+didelis|didesnis|didžiausias|big
+mažas|mažesnis|mažiausias|small
+naujas|naujesnis|naujausias|new
+senas|senesnis|seniausias|old
+jaunas|jaunesnis|jauniausias|young
+gražus|gražesnis|gražiausias|beautiful / pretty
+ilgas|ilgesnis|ilgiausias|long
+trumpas|trumpesnis|trumpiausias|short
+aukštas|aukštesnis|aukščiausias|tall / high
+žemas|žemesnis|žemiausias|low
+greitas|greitesnis|greičiausias|fast
+lėtas|lėtesnis|lėčiausias|slow
+karštas|karštesnis|karščiausias|hot
+šaltas|šaltesnis|šalčiausias|cold
+šiltas|šiltesnis|šilčiausias|warm
+lengvas|lengvesnis|lengviausias|easy / light
+sunkus|sunkesnis|sunkiausias|difficult / heavy
+brangus|brangesnis|brangiausias|expensive / dear
+pigus|pigesnis|pigiausias|cheap
+linksmas|linksmesnis|linksmiausias|cheerful / merry
+svarbus|svarbesnis|svarbiausias|important
+stiprus|stipresnis|stipriausias|strong
+laimingas|laimingesnis|laimingiausias|happy`,
+noun:`žmogus|žmonės|m|person (pl. people)
+vyras|vyrai|m|man / husband
+moteris|moterys|f|woman
+vaikas|vaikai|m|child
+namas|namai|m|house
+diena|dienos|f|day
+naktis|naktys|f|night
+laikas|laikai|m|time
+vanduo|vandenys|m|water
+knyga|knygos|f|book
+miestas|miestai|m|city / town
+šalis|šalys|f|country
+draugas|draugai|m|friend
+šeima|šeimos|f|family
+darbas|darbai|m|work / job
+mokykla|mokyklos|f|school
+gatvė|gatvės|f|street
+ranka|rankos|f|hand / arm
+akis|akys|f|eye
+galva|galvos|f|head
+žodis|žodžiai|m|word
+kalba|kalbos|f|language / speech
+šuo|šunys|m|dog
+katė|katės|f|cat
+sesuo|seserys|f|sister`,
+adv:`labai|very
+gerai|well / OK
+blogai|badly
+dabar|now
+šiandien|today
+rytoj|tomorrow
+vakar|yesterday
+visada|always
+niekada|never
+dažnai|often
+kartais|sometimes
+jau|already
+dar|still / yet / more
+greitai|quickly / soon
+lėtai|slowly
+daug|a lot / many / much
+mažai|little / few
+truputį|a little (bit)
+toli|far
+arti|near / close
+namie|at home
+vėlai|late
+anksti|early
+taip pat|also / too
+kartu|together`,
+pron:`aš|I
+tu|you (informal)
+jis|he
+ji|she
+mes|we
+jūs|you (plural / formal)
+jie|they (m.)
+jos|they (f.)
+mane|me (object)
+tave|you (object, informal)
+man|to me / for me
+tau|to you / for you (informal)
+mano|my / mine
+tavo|your (informal)
+jo|his
+mūsų|our
+jūsų|your (plural / formal)
+jų|their
+savo|one's own
+kažkas|someone / something
+niekas|nobody / nothing
+viskas|everything
+visi|everyone / all (m.)
+kiekvienas|each / every (m.)
+pats|oneself / himself (m.)`,
+dem:`šis|this (m.)
+ši|this (f.)
+šie|these (m.)
+šios|these (f.)
+tas|that (m.)
+ta|that (f.)
+tie|those (m.)
+tos|those (f.)
+šitas|this (m., emphatic)
+šita|this (f., emphatic)
+anas|that over there (m.)
+ana|that over there (f.)
+toks|such / this kind (m.)
+tokia|such / this kind (f.)
+šitoks|this kind of (m.)
+anoks|that kind of (m.)
+tas pats|the same (m.)
+ta pati|the same (f.)
+kitas|other / another (m.)
+kita|other / another (f.)
+tai|that / it / this (neuter)
+čia|here
+ten|there
+štai|here is / look
+tiek|so much / that many`,
+q:`kas|who / what
+ką|whom / what (object)
+kur|where
+kada|when
+kodėl|why
+kaip|how
+kiek|how much / how many
+koks|what kind (m.)
+kokia|what kind (f.)
+kuris|which (m.)
+kuri|which (f.)
+kieno|whose
+kam|to whom / what for
+iš kur|from where
+kuo|with what / by what
+ko|of what / of whom
+nuo kada|since when
+iki kada|until when
+kelintas|which (in order)
+katras|which of the two (m.)`,
+prep:`į|into / to (+acc.)
+iš|from / out of (+gen.)
+su|with (+inst.)
+be|without (+gen.)
+ant|on / on top of (+gen.)
+po|after (+gen.) / under (+inst.)
+prie|by / near / at (+gen.)
+už|behind (+gen.) / for (+acc.)
+per|through / across / during (+acc.)
+pas|at (someone's place) (+acc.)
+apie|about / around (+acc.)
+nuo|from / since (+gen.)
+iki|until / up to (+gen.)
+prieš|before / against (+acc.)
+tarp|between / among (+gen.)
+virš|above / over (+gen.)
+šalia|beside / next to (+gen.)
+dėl|because of (+gen.)
+pagal|according to (+acc.)
+link|towards (+gen.)
+aplink|around (+acc.)
+pro|past / through (+acc.)
+ties|at / by / over (+inst.)
+palei|along (+acc.)
+vietoj|instead of (+gen.)`,
+conj:`ir|and
+bet|but
+arba|or
+ar|or / whether (in questions)
+nes|because
+kad|that / so that
+jeigu|if
+jei|if (short form)
+kai|when (at the time)
+kol|while / until
+todėl|therefore / that's why
+tačiau|however
+o|and / while (contrast)
+nors|although
+lyg|as if
+kaip|as / like
+negu|than
+nei|than / nor
+taigi|so / thus
+kadangi|since / because (formal)
+nebent|unless
+vos tik|as soon as
+ne tik … bet ir|not only … but also
+arba … arba|either … or
+nei … nei|neither … nor`,
+num:`nulis|zero (0)
+vienas|one (1)
+du|two (2)
+trys|three (3)
+keturi|four (4)
+penki|five (5)
+šeši|six (6)
+septyni|seven (7)
+aštuoni|eight (8)
+devyni|nine (9)
+dešimt|ten (10)
+vienuolika|eleven (11)
+dvylika|twelve (12)
+penkiolika|fifteen (15)
+dvidešimt|twenty (20)
+trisdešimt|thirty (30)
+šimtas|hundred (100)
+tūkstantis|thousand (1000)
+milijonas|million
+pirmas|first
+antras|second
+trečias|third
+ketvirtas|fourth
+penktas|fifth
+pusė|half`,
+part:`ne|not / no
+taip|yes / so
+tik|only
+net|even
+gal|maybe
+galbūt|perhaps
+juk|after all / you know
+gi|(emphasis) indeed
+tegul|let (may)
+beveik|almost
+argi|really? / isn't it?
+nejaugi|really? / can it be?
+bene|perhaps / probably
+vis|still / ever (more)
+tiesiog|simply / just
+būtent|namely / exactly
+kaip tik|just / precisely
+ypač|especially
+bent|at least
+irgi|too / as well
+tikrai|really / certainly
+vien|solely / only
+lygiai|exactly / equally
+kažin|I wonder
+vos|barely / hardly`,
+int:`labas|hi
+sveiki|hello (to several / formal)
+sveikas|hi (to a man)
+sveika|hi (to a woman)
+labas rytas|good morning
+laba diena|good afternoon / good day
+labas vakaras|good evening
+labanakt|good night
+viso gero|goodbye
+iki|see you / bye
+sudie|farewell
+ačiū|thank you
+labai ačiū|thank you very much
+prašau|please
+prašom|you're welcome / here you go
+atsiprašau|sorry / excuse me
+deja|unfortunately
+valio|hooray
+oi|oh! / oops
+ai|ouch
+ak|ah / alas
+na|well…
+ei|hey
+fui|yuck
+ša|shh / hush`,
+onom:`pykšt|bang! (shot / crack)
+bumbt|thud / boom
+tekšt|splat
+pliumpt|plop / splash
+žybt|flash (of light)
+šast|whoosh (a sudden dart)
+strykt|hop!
+brūkšt|scratch / strike (a match)
+trinkt|bang (slam)
+dzin|ding / ring
+kakt|knock / bump
+cypt|squeak
+šmurkšt|slip / dart in
+kaukšt|clack / tap
+pokšt|pop`
+};
+const POSLIST=['noun','verb','adj','adv','pron','dem','q','prep','conj','num','part','int','onom','phr'];
+/* Montessori grammar-symbol shapes and colours */
+const POS={
+ noun:{en:'Noun',lt:'daiktavardis',i:'▲'}, verb:{en:'Verb',lt:'veiksmažodis',i:'●'},
+ adj:{en:'Adjective',lt:'būdvardis',i:'▴'}, adv:{en:'Adverb',lt:'prieveiksmis',i:'•'},
+ pron:{en:'Pronoun',lt:'įvardis',i:'▲'}, dem:{en:'Demonstrative',lt:'parodomieji žodžiai',i:'▴'},
+ q:{en:'Question word',lt:'klausiamieji žodžiai',i:'?'}, prep:{en:'Preposition',lt:'prielinksnis',i:'☾'},
+ conj:{en:'Conjunction',lt:'jungtukas',i:'▬'}, num:{en:'Numeral',lt:'skaitvardis',i:'#'},
+ part:{en:'Particle',lt:'dalelytė',i:'◆'}, int:{en:'Interjection & greeting',lt:'jaustukas',i:'!'},
+ onom:{en:'Onomatopoeia',lt:'ištiktukas',i:'✶'}, phr:{en:'Phrase',lt:'frazė',i:'❝'}
+};
+const FORMLBL={verb:['infinitive','jis / ji — present','jis / ji — past'],adj:['base','more … (than)','the most'],noun:['singular','plural']};
+const TAGS={n:'noun',noun:'noun',v:'verb',verb:'verb',adj:'adj',a:'adj',adv:'adv',pron:'pron',dem:'dem',q:'q',prep:'prep',conj:'conj',num:'num',part:'part',int:'int',interj:'int',onom:'onom',phr:'phr',phrase:'phr'};
+const SAMPLE=`# My words — one word per line. Lines starting with # are ignored.
+# Formats:   word = english        (or just "word" if it is in the built-in list)
+#            eiti, eina, ėjo = to go         (verb: infinitive, present, past)
+#            geras, geresnis, geriausias = good  (adjective)
+#            namas, namai = house             (noun: singular, plural)
+# Optional tags: (n) (v) (adj) (adv) (phr) (m) (f)
+obuolys = apple
+kava = coffee
+arbata = tea
+duona = bread
+keliauti = to travel
+dainuoti = to sing
+skambinti = to call (phone)
+žalias = green (adj)
+mėlynas = blue (adj)
+langas = window
+vasara = summer
+žiema = winter
+laikrodis
+eiti
+`;
+
+/* ============================== HELPERS ============================== */
+const $=s=>document.querySelector(s);
+const h=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>String(s).toLowerCase().replace(/\(.*?\)/g,'').replace(/[.!?¡¿,;:"'’…]/g,'').replace(/\s+/g,' ').trim();
+const fold=s=>norm(s).normalize('NFD').replace(/[̀-ͯ]/g,'');
+function lev(a,b){const m=a.length,n=b.length;if(Math.abs(m-n)>2)return 9;let p=[...Array(n+1).keys()];for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
+function enVariants(en){const out=new Set();String(en).replace(/\(.*?\)/g,'').split(/[\/;,]/).forEach(v=>{v=norm(v);if(!v)return;out.add(v);out.add(v.replace(/^to /,''));out.add(v.replace(/^(a|an|the) /,''))});return [...out].filter(Boolean)}
+
+/* ============================== STATE ============================== */
+const KEY='zodziai-v1';
+const DEF={userText:SAMPLE,progress:{},settings:{dir:'lt-en',deck:'all',cats:POSLIST.slice(),theme:'auto',syncUrl:'',autoSync:false,freqFrom:1,freqTo:250,perCat:{},skipMastered:false,gistId:'',gistToken:''}};
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S){S=JSON.parse(JSON.stringify(DEF))}
+S.settings=Object.assign({},DEF.settings,S.settings||{});S.progress=S.progress||{};if(typeof S.userText!=='string')S.userText=SAMPLE;
+/* timestamps let the sync file decide which device has the newest list / settings */
+const setKey=()=>{const s=S.settings;return JSON.stringify([s.dir,s.deck,s.cats,s.freqFrom,s.freqTo,s.perCat,s.skipMastered])};
+let LASTTXT=S.userText,LASTSET=setKey();
+function save(){if(S.userText!==LASTTXT){S.textAt=Date.now();LASTTXT=S.userText}const k=setKey();if(k!==LASTSET){S.setAt=Date.now();LASTSET=k}
+ try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Could not save (storage full or blocked)','bad')}
+ if(typeof scheduleSync==='function')scheduleSync()}
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+
+/* ============================== MORPHOLOGY GUESSES ============================== */
+const pal=st=>st.replace(/t$/,'č').replace(/d$/,'dž');
+function guessVerb(inf){let v=inf,refl=false;if(/tis$/.test(v)){refl=true;v=v.slice(0,-2)+'i'}
+ const R=[[/uoti$/,'uoja','avo'],[/auti$/,'auja','avo'],[/yti$/,'o','ė'],[/inti$/,'ina','ino'],[/enti$/,'ena','eno'],[/oti$/,'o','ojo'],[/ėti$/,'i','ėjo']];
+ for(const [re,a,b] of R){if(re.test(v)){const st=v.replace(re,'');let p=[st+a,st+b];if(refl)p=p.map(x=>x+'si');return p}}return null}
+function guessAdj(b){if(b==='didelis')return['didesnis','didžiausias'];let st;
+ if(/ias$/.test(b))st=b.slice(0,-3);else if(/(as|us|is)$/.test(b))st=b.slice(0,-2);else return null;
+ return [st+'esnis',pal(st)+'iausias']}
+function genderOf(l){if(/(as|ias|ys|us|uo)$/.test(l))return'm';if(/(a|ė)$/.test(l))return'f';return''}
+function guessNoun(sg,g){
+ if(/ias$/.test(sg))return sg.slice(0,-3)+'iai';
+ if(/as$/.test(sg))return sg.slice(0,-2)+'ai';
+ if(/ys$/.test(sg))return sg.slice(0,-2)+'iai';
+ if(/is$/.test(sg))return g==='f'?sg.slice(0,-2)+'ys':pal(sg.slice(0,-2))+'iai';
+ if(/us$/.test(sg))return sg.slice(0,-2)+'ūs';
+ if(/uo$/.test(sg))return sg.slice(0,-2)+'enys';
+ if(/a$/.test(sg))return sg.slice(0,-1)+'os';
+ if(/ė$/.test(sg))return sg.slice(0,-1)+'ės';
+ return ''}
+function detectPos(forms){const l=forms[0].toLowerCase();
+ if(/\s/.test(l))return'phr';
+ if(/ti$/.test(l)||/[aeiouyąęėįųū]tis$/.test(l))return'verb';
+ if(forms.length>=3&&/esnis$/.test(forms[1]))return'adj';
+ if(forms.length>=3)return'verb';
+ return'noun'}
+
+/* ============================== PARSING ============================== */
+function splitOnce(s){const m=s.match(/\s*(=|\t|\s[-–—]\s)\s*/);if(!m)return[s.trim(),''];return[s.slice(0,m.index).trim(),s.slice(m.index+m[0].length).trim()]}
+function parseLine(line){let raw=line.trim();if(!raw||raw[0]==='#')return null;let pos=null,g=null;
+ raw=raw.replace(/\(\s*([a-z]+)\.?\s*\)/gi,(m,t)=>{t=t.toLowerCase();if(TAGS[t]){pos=TAGS[t];return''}if(t==='m'||t==='f'){g=t;return''}return m}).trim();
+ const [l,e]=splitOnce(raw);const forms=l.split(',').map(s=>s.trim()).filter(Boolean);
+ if(!forms.length)return null;return{forms,en:e,pos,g}}
+function parseCore(){const out=[];
+ for(const pos of POSLIST){const t=CORE[pos];if(!t)continue;
+  for(const line of t.trim().split('\n')){const a=line.split('|').map(s=>s.trim());let w;
+   if(pos==='verb'||pos==='adj')w={lt:a[0],f:[a[0],a[1],a[2]],en:a[3]};
+   else if(pos==='noun')w={lt:a[0],f:[a[0],a[1]],g:a[2],en:a[3]};
+   else w={lt:a[0],en:a[1]};
+   w.pos=pos;w.id=pos+':'+w.lt;w.core=true;out.push(w)}}
+ return out}
+/* ---- Big lexicon (lexicon.js): Wiktionary meanings + inflections, ranked by subtitle frequency ---- */
+let LEX=[],LEXBY=new Map();
+(function(){if(typeof window.LEXICON!=='string')return;
+ for(const line of window.LEXICON.split(/\n/)){const [lt,pos,en,f1,f2,g,rk]=line.split('|');if(!lt)continue;
+  let f=null;if(pos==='verb'&&f1&&f2)f=[lt,f1,f2];else if(pos==='adj'&&f1&&f2)f=[lt,f1,f2];else if(pos==='noun'&&f1)f=[lt,f1];
+  const e={lt,pos,en,f,g:g||'',rank:+rk||0};LEX.push(e);
+  [lt,f1,f2].forEach((x,i)=>{if(!x)return;const k=x.toLowerCase();if(!LEXBY.has(k)||i===0)LEXBY.set(k,e)})}})();
+let WORDS=[],BYID={},REPORT={};
+function buildWords(){
+ const core=parseCore();BYID={};const order=[];
+ core.forEach(w=>{BYID[w.id]=w;order.push(w.id)});
+ const byLt={};core.forEach(w=>(w.f||[w.lt]).forEach(f=>{(byLt[f.toLowerCase()]=byLt[f.toLowerCase()]||[]).push(w)}));
+ const rep={total:0,matched:0,lex:0,needEn:[],guessed:[],dup:0};
+ S.userText.split(/\r?\n/).forEach((line,i)=>{
+  const p=parseLine(line);if(!p)return;rep.total++;
+  let cands=byLt[p.forms[0].toLowerCase()]||[];if(p.pos)cands=cands.filter(c=>c.pos===p.pos);let c=cands[0];
+  if(c&&p.forms.length===1){const w=BYID[c.id];if(w.user){rep.dup++;return}w.user=true;w.line=i;if(p.en)w.en=p.en;rep.matched++;return}
+  let lx=!c?LEXBY.get(p.forms[0].toLowerCase()):null;if(lx&&p.pos&&lx.pos!==p.pos&&!(p.pos==='adj'&&lx.pos==='noun'))lx=null;
+  const lt=lx&&p.forms.length===1?lx.lt:p.forms[0];const pos=p.pos||(c&&c.pos)||(lx&&lx.pos)||detectPos(p.forms);
+  if(lx&&lx.pos===pos&&lx.f)c=lx;
+  const w={lt,pos,en:p.en||(c?c.en:'')||(lx?lx.en:''),user:true,line:i,g:p.g||(c&&c.g)||(lx&&lx.g)||'',guessed:false,rank:lx?lx.rank:0};
+  if(lx)rep.lex++;
+  const lo=lt.toLowerCase();
+  if(pos==='verb'){if(p.forms.length>=3)w.f=p.forms.slice(0,3);else if(c&&c.f)w.f=c.f;else{w.f=[lt].concat(guessVerb(lo)||['?','?']);w.guessed=true}}
+  else if(pos==='adj'){if(p.forms.length>=3)w.f=p.forms.slice(0,3);else if(c&&c.f)w.f=c.f;else{w.f=[lt].concat(guessAdj(lo)||['?','?']);w.guessed=true}}
+  else if(pos==='noun'){if(!w.g)w.g=genderOf(lo);if(p.forms.length>=2)w.f=p.forms.slice(0,2);else if(c&&c.f)w.f=c.f;else{w.f=[lt,guessNoun(lo,w.g)||'?'];w.guessed=true}}
+  w.id=pos+':'+lt;
+  if(BYID[w.id]&&BYID[w.id].user){rep.dup++;return}
+  if(!BYID[w.id])order.push(w.id);
+  BYID[w.id]=w;
+  if(!w.en)rep.needEn.push(w);if(w.guessed)rep.guessed.push(w);
+ });
+ const seenLt=new Set(Object.values(BYID).map(w=>w.lt.toLowerCase()));
+ core.forEach(w=>{const e=LEXBY.get(w.lt.toLowerCase());if(e&&e.lt===w.lt)w.rank=e.rank});
+ const F0=Math.max(1,+S.settings.freqFrom||1),F1=+S.settings.freqTo||0;
+ if(F1)for(const e of LEX){if(!e.rank||e.rank<F0||e.rank>F1)continue;const k=e.lt.toLowerCase();if(seenLt.has(k)){Object.values(BYID).forEach(w=>{if(w.lt.toLowerCase()===k)w.freq=true});continue}
+  seenLt.add(k);const w={lt:e.lt,pos:e.pos,en:e.en,f:e.f,g:e.g,rank:e.rank,freq:true,id:e.pos+':'+e.lt};
+  if(!w.f&&(w.pos==='verb'||w.pos==='adj'||w.pos==='noun')){const lo=w.lt.toLowerCase();if(w.pos==='verb'){const gv=guessVerb(lo);if(gv){w.f=[w.lt].concat(gv);w.guessed=true}}else if(w.pos==='adj'){const ga=guessAdj(lo);if(ga){w.f=[w.lt].concat(ga);w.guessed=true}}else{const pl=guessNoun(lo,w.g);if(pl){w.f=[w.lt,pl];w.guessed=true}}}
+  BYID[w.id]=w;order.push(w.id)}
+ WORDS=order.map(id=>BYID[id]);REPORT=rep;
+}
+function basePool(){const st=S.settings;return WORDS.filter(w=>w.en&&st.cats.includes(w.pos)&&(st.deck==='all'||(st.deck==='mine'?w.user:st.deck==='freq'?w.freq:w.core))&&!(st.skipMastered&&box(w)===5))}
+/* Words-per-type limit: keep the N most frequent of each type (own-list words always stay in).
+   Mastered words can be skipped, so the next most frequent ones move up automatically. */
+function pool(){const pc=S.settings.perCat||{},P=basePool();if(!Object.values(pc).some(n=>+n>0))return P;
+ const by={},out=[];P.forEach(w=>(by[w.pos]=by[w.pos]||[]).push(w));
+ for(const p in by){const n=+pc[p]||0,L=by[p];if(!n){out.push(...L);continue}
+  out.push(...L.filter(w=>w.user),...L.filter(w=>!w.user).sort((a,b)=>(a.rank||1e9)-(b.rank||1e9)).slice(0,n))}
+ return out}
+
+/* ============================== SPACED REPETITION ============================== */
+/* Leitner boxes 0..5. Lower box = harder = appears more often. */
+const IV=[1,10,1440,4320,10080,30240];           // minutes until due, per box
+const WT=[14,7,3.5,1.6,.7,.3];                   // selection weight per box
+let RECENT=[];
+function box(w){const p=S.progress[w.id];return p?p.b:-1}
+function weight(w){const p=S.progress[w.id];if(!p)return w.freq&&w.rank&&!w.user?5/(1+w.rank/150):5;return WT[p.b]*(p.d<=Date.now()?2:1)}
+function grade(w,g){const p=S.progress[w.id]||{b:0,r:0,w:0};
+ if(g===0){p.b=0;p.w++}else{p.r++;if(g===1)p.b=Math.max(1,p.b-1);if(g===2)p.b=Math.min(5,p.b+1);if(g===3)p.b=Math.min(5,p.b+2)}
+ p.t=Date.now();p.d=Date.now()+IV[p.b]*60000;S.progress[w.id]=p;save()}
+function setBox(w,b){const p=S.progress[w.id]||{b:0,r:0,w:0};p.b=b;p.t=Date.now();p.d=Date.now()+IV[b]*60000;S.progress[w.id]=p;save()}
+function pick(list,n,uniq){let cand=list.filter(w=>!RECENT.includes(w.id));if(cand.length<n)cand=list.slice();
+ const out=[],keys=new Set();cand=cand.slice();
+ while(out.length<n&&cand.length){let tot=0;for(const w of cand)tot+=weight(w);let r=Math.random()*tot,k=0;
+  for(;k<cand.length-1;k++){r-=weight(cand[k]);if(r<=0)break}
+  const w=cand.splice(k,1)[0];
+  if(uniq){const a='l'+fold(w.lt),b='e'+norm(w.en);if(keys.has(a)||keys.has(b))continue;keys.add(a);keys.add(b)}
+  out.push(w)}
+ return out}
+function pickOne(list){const w=pick(list,1)[0];if(w){RECENT.push(w.id);if(RECENT.length>Math.min(6,Math.floor(list.length/2)))RECENT.shift()}return w}
+function dirOnce(){const d=S.settings.dir;return d==='mix'?(Math.random()<.5?'lt-en':'en-lt'):d}
+function stats(P){const now=Date.now(),boxes=[0,0,0,0,0,0];let fresh=0,due=0;
+ for(const w of P){const p=S.progress[w.id];if(!p){fresh++;continue}boxes[p.b]++;if(p.d<=now)due++}
+ return{boxes,fresh,due,learned:boxes[4]+boxes[5]}}
+
+/* ============================== ANSWER CHECKING ============================== */
+function sameEnWords(w){const v=new Set(enVariants(w.en));return WORDS.filter(x=>x.en&&enVariants(x.en).some(e=>v.has(e)))}
+function judge(input,targets){const a=norm(input),af=fold(input);if(!a)return'bad';
+ for(const t of targets)if(norm(t)===a)return'ok';
+ for(const t of targets)if(fold(t)===af)return'al';
+ for(const t of targets){const tf=fold(t);if(tf.length>=5&&lev(af,tf)<=1)return'al'}
+ return'bad'}
+function checkLt(input,w){return judge(input,[w.lt].concat(sameEnWords(w).map(x=>x.lt)))}
+function checkEn(input,w){let t=enVariants(w.en);WORDS.filter(x=>x!==w&&x.en&&fold(x.lt)===fold(w.lt)).forEach(x=>t=t.concat(enVariants(x.en)));return judge(input,t)}
+
+/* ============================== RENDER BITS ============================== */
+function chips(w){return (w.rank&&w.rank<=5000?`<span class="chip" title="frequency rank">#${w.rank} most used</span> `:'')+`<span class="chip pos-${w.pos}"><i>${POS[w.pos].i}</i>${POS[w.pos].en}</span>${w.g?` <span class="chip g-${w.g}">${w.g==='m'?'♂ masc.':'♀ fem.'}</span>`:''}`}
+function formsTable(w){const L=FORMLBL[w.pos];if(!L||!w.f)return'';
+ return `<div class="forms pos-${w.pos}">${w.f.map((x,i)=>`<div><span>${L[i]}</span><b>${h(x)}</b></div>`).join('')}</div>${w.guessed?'<p class="guess">≈ forms were auto-guessed — please check them</p>':''}`}
+const spk=t=>`<button class="spk" data-act="speak" data-t="${h(t)}" aria-label="Listen">🔊</button>`;
+function faceLt(w){return `<div class="face-in"><div class="side-lbl">Lietuviškai</div>${chips(w)}<div class="big lt">${h(w.lt)} ${spk(w.lt)}</div>${formsTable(w)}</div>`}
+function faceEn(w){return `<div class="face-in"><div class="side-lbl">English</div>${chips(w)}<div class="big en">${h(w.en)}</div></div>`}
+const ltKeys=()=>`<div class="ltkeys">${[...'ąčęėįšųūž'].map(k=>`<button type="button" data-act="key" data-k="${k}">${k}</button>`).join('')}</div>`;
+const seg=(k,o)=>`<div class="seg">${o.map(([v,l])=>`<button data-act="set" data-k="${k}" data-v="${v}" class="${S.settings[k]===v?'on':''}">${l}</button>`).join('')}</div>`;
+function toast(msg,cls){const t=document.createElement('div');t.className='toast '+(cls||'');t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
+function noWords(){return `<div class="panel empty">No words in this deck yet.<br><br><button class="btn" data-act="go" data-to="home">Choose more categories</button></div>`}
+
+/* ============================== SCREENS ============================== */
+const TITLES={home:'Žodžiai',cards:'Flashcards',match:'Match pairs',write:'Write it',quiz:'Lightning quiz',scramble:'Letter scramble',forms:'Forms drill',words:'All words',mylist:'My word list',settings:'Settings'};
+const GAMES=[['cards','🃏','Flashcards','Tap to flip, grade yourself','pos-verb'],['match','🔗','Match pairs','Lithuanian ↔ English','pos-prep'],['write','✍️','Write it','Type the translation','pos-adj'],['quiz','⚡','Lightning quiz','Beat the clock','pos-int'],['scramble','🔤','Letter scramble','Build the word','pos-pron'],['forms','🧩','Forms drill','Present, past, plural…','pos-adv'],['words','📚','All words','Browse & set difficulty','pos-dem'],['mylist','📝','My word list','Add / update words','pos-conj']];
+const R={};let TIMERS=[];
+const later=(f,ms)=>{const t=setTimeout(f,ms);TIMERS.push(t);return t};
+function cur(){return(location.hash.slice(1)||'home')}
+function render(){TIMERS.forEach(clearTimeout);TIMERS=[];const s=R[cur()]?cur():'home';
+ $('#title').textContent=TITLES[s];$('#back').style.visibility=s==='home'?'hidden':'visible';
+ $('#main').innerHTML=R[s]();if(R[s].after)R[s].after();window.scrollTo(0,0)}
+function go(s){if(cur()===s)render();else location.hash=s}
+
+/* ---------- HOME ---------- */
+R.home=()=>{const P=pool(),st=stats(P);const counts={};WORDS.forEach(w=>{if(w.en)counts[w.pos]=(counts[w.pos]||0)+1});
+ const lg=[['b0','Again'],['b1','Hard'],['b2','Learning'],['b3','Good'],['b4','Known'],['b5','Mastered'],['bnew','New']];
+ return `${REPORT.needEn.length?`<div class="banner" data-act="go" data-to="mylist">✏️ <b>${REPORT.needEn.length}</b> word(s) in your list need an English meaning — tap to add.</div>`:''}
+ <section class="panel"><div class="stat-row"><div><b>${P.length}</b><span>words in deck</span></div><div><b>${st.due}</b><span>due to review</span></div><div><b>${st.learned}</b><span>learned</span></div></div>
+ <div class="mbar">${st.boxes.map((n,i)=>n?`<i class="b${i}" style="flex:${n}"></i>`:'').join('')}${st.fresh?`<i class="bnew" style="flex:${st.fresh}"></i>`:''}</div>
+ <div class="legend">${lg.map(([c,l])=>`<span style="--d:var(--${c==='bnew'?'bn':c})">${l}</span>`).join('')}</div></section>
+ <div class="tiles">${GAMES.map(([s,e,t,d,c])=>`<button class="tile ${c}" data-act="go" data-to="${s}"><em>${e}</em><b>${t}</b><span>${d}</span></button>`).join('')}</div>
+ <section class="panel" style="margin-top:14px"><h3>Which words?</h3>${seg('deck',[['all','Everything'],['mine','My list'],['core','Top-25s'],['freq','Most used']])}
+ <div class="banner" style="background:var(--selb);border-color:var(--sel)" data-act="go" data-to="plan">🎯 <b>Study plan:</b> ${planSummary()} <u>change</u></div>
+ <h3>Direction</h3>${seg('dir',[['lt-en','LT → EN'],['en-lt','EN → LT'],['mix','Mixed']])}
+ <h3>Word types <button class="chip" style="opacity:1" data-act="catall">all</button> <button class="chip" style="opacity:1" data-act="catnone">none</button></h3>
+ <div class="chips">${POSLIST.filter(p=>counts[p]).map(p=>`<button class="chip pos-${p} ${S.settings.cats.includes(p)?'on':''}" data-act="cat" data-p="${p}"><i>${POS[p].i}</i>${POS[p].en} <small>${counts[p]}</small></button>`).join('')}</div></section>`};
+
+/* ---------- FLASHCARDS ---------- */
+let FC={};
+R.cards=()=>`<div class="sub"><span>Cards seen: <b id="fcN">0</b></span><span id="fcBox"></span></div>
+<div class="card-wrap"><div class="card" id="card" data-act="flip"><div class="face front" id="fcF"></div><div class="face back" id="fcB"></div></div></div>
+<p class="hint" id="fcHint">Tap the card to flip · keyboard: space</p>
+<div class="grades hide" id="fcG">${[['Again','forgot'],['Hard','struggled'],['Good','got it'],['Easy','instant']].map(([a,b],i)=>`<button class="gbtn g${i}" data-act="fcg" data-g="${i}">${a}<small>${b} · ${i+1}</small></button>`).join('')}</div>`;
+R.cards.after=()=>{FC={n:0};fcNext()};
+function fcNext(){const P=pool();if(!P.length){$('#main').innerHTML=noWords();return}
+ const w=pickOne(P),d=dirOnce();FC.w=w;FC.flipped=false;const c=$('#card');c.style.transition='none';c.classList.remove('flipped');void c.offsetWidth;c.style.transition='';
+ c.className='card pos-'+w.pos;$('#fcF').innerHTML=d==='lt-en'?faceLt(w):faceEn(w);$('#fcB').innerHTML=d==='lt-en'?faceEn(w):faceLt(w);
+ $('#fcG').classList.add('hide');$('#fcHint').style.visibility='visible';$('#fcN').textContent=FC.n;
+ const b=box(w);$('#fcBox').innerHTML=b<0?'<span class="chip">new word</span>':`<span class="chip" style="--c:var(--b${b})">level ${b}/5</span>`}
+function fcFlip(){const c=$('#card');FC.flipped=!FC.flipped;c.classList.toggle('flipped',FC.flipped);if(FC.flipped){$('#fcG').classList.remove('hide');$('#fcHint').style.visibility='hidden'}}
+function fcGrade(g){grade(FC.w,g);FC.n++;fcNext()}
+
+/* ---------- MATCH ---------- */
+let MT={};
+R.match=()=>`<div class="sub"><span>Tap a Lithuanian word, then its meaning (or the other way round)</span><span id="mtInfo"></span></div><div id="mtB"></div>`;
+R.match.after=()=>mtNew();
+function mtNew(){const P=pool();if(P.length<2){$('#main').innerHTML=noWords();return}
+ const ws=pick(P,Math.min(6,P.length),true);MT={ws,sel:null,left:ws.length,miss:new Set(),err:0,t0:Date.now(),lock:false};
+ const tile=(w,side)=>`<button class="mt ${side} pos-${w.pos}" data-act="mt" data-side="${side}" data-id="${h(w.id)}">${h(side==='lt'?w.lt:w.en)}</button>`;
+ $('#mtB').innerHTML=`<div class="mgrid"><div class="mcol">${shuffle(ws).map(w=>tile(w,'lt')).join('')}</div><div class="mcol">${shuffle(ws).map(w=>tile(w,'en')).join('')}</div></div>`;
+ $('#mtInfo').textContent=`${ws.length} pairs`}
+function mtTap(el){if(MT.lock)return;const side=el.dataset.side,id=el.dataset.id;
+ if(!MT.sel||MT.sel.side===side){document.querySelectorAll('.mt.sel').forEach(x=>x.classList.remove('sel'));
+  if(MT.sel&&MT.sel.el===el){MT.sel=null;return}MT.sel={side,id,el};el.classList.add('sel');return}
+ const a=MT.sel.el,b=el;MT.sel=null;a.classList.remove('sel');
+ if(a.dataset.id===id){const w=BYID[id];[a,b].forEach(x=>x.classList.add('ok'));grade(w,MT.miss.has(id)?0:2);MT.left--;
+  later(()=>[a,b].forEach(x=>x.classList.add('done')),350);
+  if(!MT.left){const s=Math.round((Date.now()-MT.t0)/1000);later(()=>{$('#mtB').innerHTML=`<div class="panel result"><div class="big">${MT.err?'👍':'🌟'}</div><h2>${MT.err?'Round complete!':'Perfect round!'}</h2><p class="mut">${MT.ws.length} pairs · ${s}s · ${MT.err} mistake${MT.err===1?'':'s'}</p><button class="btn pri wide" data-act="mtnew">Next round →</button></div>`},600)}}
+ else{MT.err++;MT.miss.add(a.dataset.id);MT.lock=true;[a,b].forEach(x=>x.classList.add('bad'));later(()=>{[a,b].forEach(x=>x.classList.remove('bad'));MT.lock=false},600)}}
+
+/* ---------- WRITE ---------- */
+let WR={ok:0,n:0};
+R.write=()=>`<div class="sub"><span>Type the translation</span><span>✓ <b id="wrS">0/0</b></span></div><div id="wrB"></div>`;
+R.write.after=()=>{WR={ok:0,n:0};wrNext()};
+function wrNext(){const P=pool();if(!P.length){$('#main').innerHTML=noWords();return}
+ const w=pickOne(P),d=dirOnce();Object.assign(WR,{w,d,state:'ask'});
+ $('#wrB').innerHTML=`<div class="panel prompt pos-${w.pos}"><div class="side-lbl">${d==='lt-en'?'Lithuanian → write in English':'English → write in Lithuanian'}</div>${chips(w)}
+ <div class="big">${h(d==='lt-en'?w.lt:w.en)} ${d==='lt-en'?spk(w.lt):''}</div>${d==='en-lt'&&w.pos==='verb'?'<p class="mut">(write the infinitive)</p>':''}${d==='en-lt'&&w.pos==='noun'?'<p class="mut">(singular)</p>':''}</div>
+ <input id="wrIn" class="ans" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="${d==='lt-en'?'English…':'Lietuviškai…'}">
+ ${d==='en-lt'?ltKeys():''}<div class="row" style="margin-top:10px"><button class="btn pri" style="flex:1" data-act="wrcheck">Check ↵</button><button class="btn" data-act="wrskip">I don't know</button></div><div id="wrFb"></div>`;
+ $('#wrS').textContent=`${WR.ok}/${WR.n}`;setTimeout(()=>{const i=$('#wrIn');i&&i.focus()},50)}
+function wrCheck(skip){if(WR.state!=='ask')return;const w=WR.w,v=skip?'':$('#wrIn').value;
+ const r=skip?'bad':(WR.d==='en-lt'?checkLt(v,w):checkEn(v,w));WR.state=r;WR.n++;if(r!=='bad')WR.ok++;$('#wrIn').disabled=true;
+ const ansHtml=`<div style="margin-top:8px"><b style="font-size:1.25rem">${h(w.lt)}</b> = ${h(w.en)} ${spk(w.lt)}</div>${formsTable(w)}`;
+ let html;
+ if(r==='ok')html=`<div class="fb ok"><h4>✓ Correct!</h4>${ansHtml}<p class="mut" style="margin:8px 0 0">How hard was it?</p><div class="grades3"><button class="gbtn g1" data-act="wrg" data-g="1">Hard</button><button class="gbtn g2" data-act="wrg" data-g="2">Good ↵</button><button class="gbtn g3" data-act="wrg" data-g="3">Easy</button></div></div>`;
+ else if(r==='al'){grade(w,1);html=`<div class="fb al"><h4>≈ Almost! Check the spelling / diacritics</h4><div>You wrote: <b>${h(v)}</b></div>${ansHtml}<button class="btn wide" style="margin-top:10px" data-act="wrnext">Next ↵</button></div>`}
+ else{grade(w,0);html=`<div class="fb bad"><h4>✗ ${skip?'Here it is':'Not quite'}</h4>${v?`<div>You wrote: <s>${h(v)}</s></div>`:''}${ansHtml}<button class="btn wide" style="margin-top:10px" data-act="wrnext">Next ↵</button></div>`}
+ $('#wrFb').innerHTML=html;$('#wrS').textContent=`${WR.ok}/${WR.n}`}
+function wrEnter(){if(WR.state==='ask')wrCheck();else if(WR.state==='ok'){grade(WR.w,2);wrNext()}else wrNext()}
+
+/* ---------- LIGHTNING QUIZ ---------- */
+let QZ={};const QTIME=10000;
+R.quiz=()=>`<div id="qzB"></div>`;
+R.quiz.after=()=>qzIntro();
+function qzIntro(){$('#qzB').innerHTML=`<div class="panel result"><div class="big">⚡</div><h2>Lightning quiz</h2><p class="mut">10 questions · 10 seconds each · pick the right meaning.<br>Keys 1–4 work too.</p><button class="btn pri wide" data-act="qzstart">Start</button></div>`}
+function qzStart(){const P=pool();if(P.length<4){$('#main').innerHTML=noWords();return}
+ QZ={ws:pick(P,Math.min(10,P.length),true),i:0,score:0,streak:0,best:0,missed:[]};qzShow()}
+function qzShow(){const P=pool(),w=QZ.ws[QZ.i],d=dirOnce();QZ.d=d;QZ.lock=false;
+ const used=new Set([fold(w.lt),norm(w.en)]),ok=x=>!used.has(fold(x.lt))&&!used.has(norm(x.en));
+ let dis=shuffle(P.filter(x=>x.pos===w.pos&&ok(x)));if(dis.length<3)dis=dis.concat(shuffle(WORDS.filter(x=>x.en&&x.pos!==w.pos&&ok(x))));
+ const opts=[w];for(const x of dis){if(opts.length>=4)break;const a=fold(x.lt),b=norm(x.en);if(used.has(a)||used.has(b))continue;used.add(a);used.add(b);opts.push(x)}
+ QZ.opts=shuffle(opts);
+ $('#qzB').innerHTML=`<div class="sub"><span>Question ${QZ.i+1}/${QZ.ws.length}</span><span>Score <b>${QZ.score}</b> · 🔥 ${QZ.streak}</span></div><div class="timer"><i id="qzT"></i></div>
+ <div class="panel prompt pos-${w.pos}">${chips(w)}<div class="big">${h(d==='lt-en'?w.lt:w.en)}</div></div>
+ <div class="opts">${QZ.opts.map((o,i)=>`<button class="opt" data-n="${i+1}" data-act="qza" data-id="${h(o.id)}">${h(d==='lt-en'?o.en:o.lt)}</button>`).join('')}</div>`;
+ const t=$('#qzT');requestAnimationFrame(()=>{t.style.transition=`width ${QTIME}ms linear`;t.style.width='0%'});
+ QZ.timer=later(()=>qzAnswer(null),QTIME)}
+function qzAnswer(id){if(QZ.lock)return;QZ.lock=true;clearTimeout(QZ.timer);const w=QZ.ws[QZ.i],ok=id===w.id;
+ const t=$('#qzT');if(t){t.style.transition='none';t.style.width=getComputedStyle(t).width}
+ document.querySelectorAll('.opt').forEach(b=>{if(b.dataset.id===w.id)b.classList.add('ok');else if(b.dataset.id===id)b.classList.add('bad')});
+ if(ok){QZ.score++;QZ.streak++;QZ.best=Math.max(QZ.best,QZ.streak);grade(w,2)}else{QZ.streak=0;QZ.missed.push(w);grade(w,0)}
+ later(()=>{QZ.i++;if(QZ.i<QZ.ws.length)qzShow();else qzEnd()},ok?700:1700)}
+function qzEnd(){const n=QZ.ws.length,pct=Math.round(QZ.score/n*100);
+ $('#qzB').innerHTML=`<div class="panel result"><div class="big">${pct>=90?'🏆':pct>=60?'👏':'💪'}</div><h2>${QZ.score} / ${n}</h2><p class="mut">Best streak: ${QZ.best}</p>
+ ${QZ.missed.length?`<h3 style="text-align:left">Review these</h3>${QZ.missed.map(w=>`<div class="wrow pos-${w.pos}"><div class="top"><span class="lt">${h(w.lt)}</span><span class="en">${h(w.en)}</span></div></div>`).join('')}`:''}
+ <button class="btn pri wide" style="margin-top:10px" data-act="qzstart">Play again</button></div>`}
+
+/* ---------- SCRAMBLE ---------- */
+let SC={};
+R.scramble=()=>`<div class="sub"><span>Tap the letters in the right order</span><span>✓ <b id="scS">0</b></span></div><div id="scB"></div>`;
+R.scramble.after=()=>{SC={score:0};scNext()};
+function scNext(){const P=pool().filter(w=>/^[^\s…]{2,14}$/.test(w.lt));if(!P.length){$('#main').innerHTML=noWords();return}
+ const w=pickOne(P),t=w.lt.toLowerCase();let letters=[...t],sh=shuffle(letters);let k=0;while(sh.join('')===t&&letters.length>1&&k++<10)sh=shuffle(letters);
+ Object.assign(SC,{w,t:[...t],tiles:sh.map(ch=>({ch,used:false})),ans:[],hints:0,done:false});scDraw()}
+function scDraw(st){const w=SC.w;
+ $('#scB').innerHTML=`<div class="panel prompt pos-${w.pos}">${chips(w)}<div class="big en">${h(w.en)}</div></div>
+ <div class="slots pos-${w.pos} ${st||''}" id="scSlots">${SC.t.map((_,i)=>{const a=SC.ans[i];return `<div class="slot ${a!=null?'f':''}" data-act="scrm" data-i="${i}">${a!=null?h(SC.tiles[a].ch):''}</div>`}).join('')}</div>
+ <div class="tilebank">${SC.tiles.map((x,i)=>`<button class="ltile ${x.used?'used':''}" data-act="sct" data-i="${i}">${h(x.ch)}</button>`).join('')}</div>
+ <div id="scFb"></div>
+ <div class="row" style="margin-top:14px">${SC.done?`<button class="btn pri wide" data-act="scnext">Next →</button>`:`<button class="btn" style="flex:1" data-act="schint">💡 Hint</button><button class="btn" style="flex:1" data-act="scclear">Clear</button><button class="btn" style="flex:1" data-act="screveal">Show</button>`}</div>`}
+function scTap(i){if(SC.done||SC.tiles[i].used)return;SC.tiles[i].used=true;SC.ans.push(i);scAfter()}
+function scRemove(i){if(SC.done||i>=SC.ans.length||i<SC.hints)return;const ti=SC.ans.splice(i,1)[0];SC.tiles[ti].used=false;scDraw()}
+function scAfter(){if(SC.ans.length<SC.t.length){scDraw();return}
+ const got=SC.ans.map(i=>SC.tiles[i].ch).join('');
+ if(got===SC.t.join('')){SC.done=true;SC.score++;grade(SC.w,SC.hints?1:2);scDraw('ok');$('#scFb').innerHTML=`<div class="fb ok"><h4>✓ ${h(SC.w.lt)} ${spk(SC.w.lt)}</h4>${formsTable(SC.w)}</div>`;$('#scS').textContent=SC.score}
+ else{scDraw('bad');$('#scFb').innerHTML=`<div class="fb bad"><h4>✗ Not quite — tap letters in the boxes to remove them</h4></div>`}}
+function scClear(keep){SC.tiles.forEach(t=>t.used=false);SC.ans=[];for(let j=0;j<keep;j++){const k=SC.tiles.findIndex(t=>!t.used&&t.ch===SC.t[j]);SC.tiles[k].used=true;SC.ans.push(k)}scDraw()}
+function scHint(){if(SC.hints>=SC.t.length-1)return;SC.hints++;scClear(SC.hints)}
+function scReveal(){SC.done=true;grade(SC.w,0);scClear(SC.t.length);SC.done=true;scDraw();$('#scFb').innerHTML=`<div class="fb bad"><h4>The word is: ${h(SC.w.lt)} ${spk(SC.w.lt)}</h4>${formsTable(SC.w)}</div>`}
+
+/* ---------- FORMS DRILL ---------- */
+let FM={};
+const ASK={verb:[[0,1],[0,2],[2,0]],adj:[[0,1],[0,2]],noun:[[0,1]]};
+R.forms=()=>`<div class="sub"><span>Verbs · adjectives · nouns</span><span>✓ <b id="fmS">0/0</b></span></div><div id="fmB"></div>`;
+R.forms.after=()=>{FM={ok:0,n:0};fmNext()};
+function fmPool(){return pool().filter(w=>ASK[w.pos]&&w.f&&!w.guessed&&w.f.every(x=>x&&x!=='?')&&!(w.pos==='noun'&&w.f[0]===w.f[1]))}
+function fmNext(){const P=fmPool();if(!P.length){$('#main').innerHTML=`<div class="panel empty">Turn on Verbs, Adjectives or Nouns on the home screen to use this drill.</div>`;return}
+ const w=pickOne(P),a=ASK[w.pos][Math.random()*ASK[w.pos].length|0];Object.assign(FM,{w,from:a[0],to:a[1],state:'ask'});const L=FORMLBL[w.pos];
+ $('#fmB').innerHTML=`<div class="panel prompt pos-${w.pos}">${chips(w)}<div class="side-lbl" style="margin-top:10px">${L[a[0]]}</div><div class="big">${h(w.f[a[0]])} ${spk(w.f[a[0]])}</div><div class="mut">${h(w.en)}</div>
+ <p style="margin:12px 0 0;font-size:1.1rem">Write the <b style="color:var(--c)">${L[a[1]]}</b> form:</p></div>
+ <input id="fmIn" class="ans" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="…">${ltKeys()}
+ <div class="row"><button class="btn pri" style="flex:1" data-act="fmcheck">Check ↵</button><button class="btn" data-act="fmskip">Show me</button></div><div id="fmFb"></div>`;
+ $('#fmS').textContent=`${FM.ok}/${FM.n}`;setTimeout(()=>{const i=$('#fmIn');i&&i.focus()},50)}
+function fmCheck(skip){if(FM.state!=='ask')return;const w=FM.w,v=skip?'':$('#fmIn').value,r=skip?'bad':judge(v,[w.f[FM.to]]);FM.state=r;FM.n++;if(r!=='bad')FM.ok++;
+ grade(w,r==='ok'?2:r==='al'?1:0);$('#fmIn').disabled=true;
+ $('#fmFb').innerHTML=`<div class="fb ${r}"><h4>${r==='ok'?'✓ Correct!':r==='al'?'≈ Almost — check diacritics':'✗ The answer is '+h(w.f[FM.to])}</h4>${formsTable(w)}<button class="btn wide" style="margin-top:10px" data-act="fmnext">Next ↵</button></div>`;
+ $('#fmS').textContent=`${FM.ok}/${FM.n}`}
+
+/* ---------- WORD LIST ---------- */
+let WL={open:null};
+R.words=()=>`<div class="row" style="margin-bottom:10px"><input id="wlQ" class="inp" style="flex:1" placeholder="🔎 Search Lithuanian or English"><select id="wlP" class="inp" style="width:auto"><option value="">All types</option>${POSLIST.map(p=>`<option value="${p}">${POS[p].en}</option>`).join('')}</select></div>
+<p class="mut" style="margin:0 0 6px"><small>Tap a word to set how hard it is for you. Hard words come up much more often.</small></p><div id="wlL"></div>`;
+R.words.after=()=>{wlDraw();$('#wlQ').addEventListener('input',wlDraw);$('#wlP').addEventListener('change',wlDraw)};
+function wlDraw(){const q=fold($('#wlQ').value||''),p=$('#wlP').value;let html='',last='';
+ const list=WORDS.filter(w=>(!p||w.pos===p)&&(!q||fold(w.lt).includes(q)||fold(w.en).includes(q)||(w.f||[]).some(f=>fold(f).includes(q))));
+ const sorted=POSLIST.flatMap(ps=>list.filter(w=>w.pos===ps));
+ for(const w of sorted){if(w.pos!==last){last=w.pos;html+=`<div class="ghdr pos-${w.pos}">${POS[w.pos].i} ${POS[w.pos].en} <small class="mut">· ${POS[w.pos].lt}</small></div>`}
+  const b=box(w),open=WL.open===w.id;
+  html+=`<div class="wrow pos-${w.pos}" data-act="wlopen" data-id="${h(w.id)}"><div class="top"><span class="dot" style="background:var(--${b<0?'bn':'b'+b})"></span><span class="lt">${h(w.lt)}${w.user?' <small title="in my list">📝</small>':''}${w.rank?` <small class="mut" title="frequency rank">#${w.rank}</small>`:''}</span><span class="en">${w.en?h(w.en):'<i style="color:var(--al)">needs English</i>'}</span></div>
+  ${open?`<div class="wx">${chips(w)} ${spk(w.lt)}${formsTable(w)}<p class="mut" style="margin:8px 0 4px"><small>How hard is this word for me?</small></p><div class="row"><button class="gbtn g0" data-act="wlset" data-b="0">😣 Hard</button><button class="gbtn g1" data-act="wlset" data-b="2">🤔 Medium</button><button class="gbtn g2" data-act="wlset" data-b="4">🙂 Easy</button><button class="gbtn g3" data-act="wlset" data-b="5">😎 Known</button></div></div>`:''}</div>`}
+ $('#wlL').innerHTML=html||'<div class="empty">No matches</div>'}
+
+/* ---------- MY LIST ---------- */
+R.mylist=()=>{const r=REPORT;return `
+${r.needEn.length?`<section class="panel" style="border-color:var(--al)"><h3>✏️ Add the English meaning</h3>${r.needEn.map(w=>`<div class="row" style="margin-bottom:6px"><b style="min-width:110px">${h(w.lt)}</b><input class="inp" style="flex:1" id="fx${w.line}" placeholder="meaning in English"><button class="btn" data-act="fixen" data-line="${w.line}">Save</button></div>`).join('')}</section>`:''}
+<section class="panel"><h3>Quick add</h3><div class="row"><input id="qa" class="inp" style="flex:1" placeholder="šuo = dog" autocapitalize="off"><button class="btn pri" data-act="qadd">Add</button></div>${ltKeys()}</section>
+<section class="panel"><h3>My list <small class="mut">(${r.total} lines · ${r.matched} in the top-25 lists · ${r.lex} looked up in the dictionary${r.dup?` · ${r.dup} duplicates skipped`:''})</small></h3>
+<textarea id="ul" class="inp" spellcheck="false" autocapitalize="off">${h(S.userText)}</textarea>
+<div class="row" style="margin-top:10px"><button class="btn pri" data-act="ulsave">💾 Save list</button><label class="btn">📂 Import .txt<input type="file" id="ulf" accept=".txt,text/plain" hidden></label><button class="btn" data-act="ulexp">⬇️ Download .txt</button></div>
+<details style="margin-top:12px"><summary>How to write the list</summary><pre class="help">One word per line. Just the Lithuanian word is enough when it's in the
+built-in dictionary (${LEX.length} words): meaning, plural, comparative/superlative and
+verb forms (also irregular ones) are filled in automatically.
+Everything after = is your own English meaning.
+
+namas = house                  noun (plural is guessed: namai)
+namas, namai = house           noun with its plural
+eiti, eina, ėjo = to go        verb: infinitive, he/she present, he/she past
+geras, geresnis, geriausias = good   adjective: base, more, most
+žalias = green (adj)           tag tells the type; forms are guessed
+labas rytas = good morning     phrases (anything with a space)
+eiti                           a built-in word: meaning &amp; forms filled in
+
+Tags: (n) (v) (adj) (adv) (pron) (prep) (conj) (num) (phr) (m) (f)
+# lines starting with # are notes</pre></details>
+${r.guessed.length?`<details style="margin-top:8px"><summary>≈ ${r.guessed.length} word(s) with auto-guessed forms</summary><p class="mut"><small>Lithuanian forms are not always regular. If a guess is wrong, write the forms yourself, e.g. <code>eiti, eina, ėjo = to go</code>. Guessed words are left out of the Forms drill.</small></p>${r.guessed.map(w=>`<div class="wrow pos-${w.pos}"><div class="top"><span class="lt">${h(w.f.join(', '))}</span><span class="en">${h(w.en)}</span></div></div>`).join('')}</details>`:''}</section>
+<section class="panel"><h3>🔄 Sync from a link (edit on any device)</h3><p class="mut" style="margin-top:0"><small>Keep your list in a free <b>GitHub Gist</b> (or any plain-text link). Edit it from your phone or computer, and the app downloads the newest version. Paste the <b>Raw</b> link here.</small></p>
+<input id="su" class="inp" placeholder="https://gist.githubusercontent.com/…/raw/words.txt" value="${h(S.settings.syncUrl)}" autocapitalize="off">
+<label class="row" style="margin:8px 0"><input type="checkbox" id="as" ${S.settings.autoSync?'checked':''}> Update automatically every time the app opens (when online)</label>
+<button class="btn" data-act="sync">⬇️ Load from link now</button></section>`};
+R.mylist.after=()=>{$('#ulf').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{if(confirm('Replace your list with "'+f.name+'"? (Cancel = add to the end instead)'))S.userText=rd.result;else S.userText=S.userText.replace(/\s*$/,'\n')+rd.result;save();buildWords();render();toast('List imported ✓')};rd.readAsText(f,'utf-8')});
+ $('#as').addEventListener('change',e=>{S.settings.autoSync=e.target.checked;S.settings.syncUrl=$('#su').value.trim();save()})};
+async function syncNow(silent){const url=S.settings.syncUrl;if(!url){if(!silent)toast('Paste a link first','bad');return}
+ try{const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);const t=await r.text();
+  if(/^\s*</.test(t))throw new Error('that link is a web page — use the “Raw” plain-text link');
+  if(t===S.userText){if(!silent)toast('Already up to date ✓');return}
+  S.userText=t;save();buildWords();render();toast('Word list updated from link ✓')}
+ catch(e){if(!silent)toast('Could not load: '+e.message,'bad')}}
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain;charset=utf-8'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+
+/* ---------- STUDY PLAN ---------- */
+GAMES.push(['plan','🎯','Study plan','Tier & words per type','pos-q']);TITLES.plan='Study plan';
+const TIERS=[[1,100,'Starter #1–100'],[1,250,'Basic #1–250'],[1,500,'#1–500'],[251,1000,'Next #251–1000'],[1001,2000,'#1001–2000'],[2001,5000,'#2001–5000'],[1,99999,'All ranked'],[0,0,'Off']];
+function planSummary(){const s=S.settings,pc=s.perCat||{},lim=Object.entries(pc).filter(([,n])=>+n>0);
+ return `${+s.freqTo?`most-used words #${s.freqFrom||1}–#${+s.freqTo>=99999?'end':s.freqTo}`:'most-used words off'} · ${lim.length?lim.map(([p,n])=>`${n} ${POS[p].en.toLowerCase()}${+n===1?'':'s'}`).slice(0,4).join(', ')+(lim.length>4?'…':''):'all words per type'}${s.skipMastered?' · skipping mastered':''} · <b>${pool().length}</b> in deck.`}
+R.plan=()=>{const s=S.settings,pc=s.perCat||{},avail={};basePool().forEach(w=>avail[w.pos]=(avail[w.pos]||0)+1);
+ return `<section class="panel"><h3>📈 Frequency tier</h3><p class="mut" style="margin-top:0"><small>Every dictionary word has a rank: #1 is the most used word in Lithuanian. Pick the range of “Most used” words to study, and move it up as you learn.</small></p>
+ <div class="row"><label>From #<input type="number" id="pf" class="inp" style="width:100px" min="1" value="${+s.freqTo?s.freqFrom||1:''}"></label><label>to #<input type="number" id="pt" class="inp" style="width:110px" min="1" value="${+s.freqTo?s.freqTo:''}"></label></div>
+ <div class="chips" style="margin-top:10px">${TIERS.map(([a,b,l])=>`<button class="chip ${+s.freqFrom===a&&+s.freqTo===b?'on':''}" style="--c:var(--sel)" data-act="tier" data-a="${a}" data-b="${b}">${l}</button>`).join('')}</div>
+ <p class="mut" id="tierInfo"></p></section>
+ <section class="panel"><h3>🔢 Words per type</h3><p class="mut" style="margin-top:0"><small>How many words of each type to study at once. The most frequent come first. Leave a box empty to study all of that type. Words from your own list are always included.</small></p>
+ <div class="row" style="margin-bottom:10px">Set all to <input type="number" id="pall" class="inp" style="width:80px" min="1" placeholder="10"><button class="btn" data-act="pcall">Apply</button><button class="btn" data-act="pcclear">No limits</button></div>
+ <div class="pcgrid">${POSLIST.filter(p=>avail[p]).map(p=>`<label class="pcrow"><span class="chip pos-${p}"><i>${POS[p].i}</i>${POS[p].en}</span><input type="number" class="inp" min="0" data-pc="${p}" value="${+pc[p]||''}" placeholder="all"><small class="mut">of ${avail[p]}</small></label>`).join('')}</div></section>
+ <section class="panel"><label class="row"><input type="checkbox" id="psm" ${s.skipMastered?'checked':''}> <span>Skip words I've <b>mastered</b> (level 5), so the next words move in automatically</span></label></section>
+ <section class="panel"><p style="margin-top:0" id="planTot"></p><button class="btn pri wide" data-act="go" data-to="home">✓ Done</button></section>`};
+function planInfo(){const s=S.settings,a=+s.freqFrom||1,b=+s.freqTo||0;
+ const inR=b?LEX.filter(e=>e.rank&&e.rank>=a&&e.rank<=b):[];const learned=WORDS.filter(w=>w.freq&&w.rank>=a&&w.rank<=b&&box(w)>=4).length;
+ const ti=$('#tierInfo');if(ti)ti.innerHTML=b?`<small>${inR.length} words in this tier · ${learned} already learned (level 4–5).</small>`:'<small>Most-used words are switched off. You study the top-25 lists and your own words.</small>';
+ const pt=$('#planTot');if(pt)pt.innerHTML=`Your study deck now has <b>${pool().length}</b> words.`}
+R.plan.after=()=>{planInfo();
+ const upd=()=>{const f=+$('#pf').value||1,t=+$('#pt').value||0;S.settings.freqFrom=f;S.settings.freqTo=t&&t<f?f:t;save();buildWords();planInfo()};
+ $('#pf').addEventListener('change',upd);$('#pt').addEventListener('change',upd);
+ document.querySelectorAll('[data-pc]').forEach(i=>i.addEventListener('change',()=>{const v=Math.max(0,parseInt(i.value)||0);S.settings.perCat=Object.assign({},S.settings.perCat,{[i.dataset.pc]:v});if(!v)i.value='';save();planInfo()}));
+ $('#psm').addEventListener('change',e=>{S.settings.skipMastered=e.target.checked;save();planInfo()})};
+
+/* ---------- CROSS-DEVICE SYNC (a private GitHub Gist holds zodziai-data.json + words.txt) ---------- */
+const GH='https://api.github.com/gists',GFILE='zodziai-data.json',GDESC='Žodžiai — Lithuanian app sync';
+let SYNCING=false,SYNCT=null,SYNCMSG='';
+function setSyncMsg(m){SYNCMSG=m;const e=$('#syncMsg');if(e)e.textContent=m}
+function payload(){const s=S.settings;return{app:'zodziai',v:1,savedAt:Date.now(),textAt:S.textAt||0,setAt:S.setAt||0,userText:S.userText,progress:S.progress,
+ settings:{dir:s.dir,deck:s.deck,cats:s.cats,freqFrom:s.freqFrom,freqTo:s.freqTo,perCat:s.perCat,skipMastered:s.skipMastered}}}
+async function gh(url,opt){const r=await fetch(url,Object.assign({cache:'no-store',headers:{'Authorization':'Bearer '+S.settings.gistToken,'Accept':'application/vnd.github+json','Content-Type':'application/json'}},opt||{}));
+ if(!r.ok)throw new Error(r.status===401?'GitHub rejected the token (it needs the “gist” permission)':r.status===404?'sync file not found':'GitHub error '+r.status);return r.json()}
+async function gFile(f){if(!f)return null;if(f.truncated){const r=await fetch(f.raw_url,{cache:'no-store'});return r.text()}return f.content}
+function scheduleSync(){if(!S.settings.gistToken||!S.settings.gistId||SYNCING)return;clearTimeout(SYNCT);SYNCT=setTimeout(()=>syncGist(true),4000)}
+async function syncGist(silent){const s=S.settings;if(!s.gistToken){if(!silent)toast('Paste your GitHub token first','bad');return}
+ if(SYNCING||!navigator.onLine){if(!silent)toast('You are offline — will sync later');return}
+ SYNCING=true;clearTimeout(SYNCT);setSyncMsg('Syncing…');
+ const files=()=>({[GFILE]:{content:JSON.stringify(payload())},'words.txt':{content:S.userText.trim()?S.userText:'# my words'}});
+ try{
+  if(!s.gistId){const list=await gh(GH+'?per_page=100');const f=list.find(g=>g.description===GDESC&&g.files&&g.files[GFILE]);
+   s.gistId=f?f.id:(await gh(GH,{method:'POST',body:JSON.stringify({description:GDESC,public:false,files:files()})})).id}
+  const g=await gh(GH+'/'+s.gistId),raw=await gFile(g.files[GFILE]),words=await gFile(g.files['words.txt']);let view=false;
+  if(raw){const Rm=JSON.parse(raw);
+   for(const id in Rm.progress||{}){const a=S.progress[id],b=Rm.progress[id];if(!a||(b.t||0)>(a.t||0))S.progress[id]=b}   // newest answer wins, per word
+   if((Rm.textAt||0)>(S.textAt||0)&&typeof Rm.userText==='string'&&Rm.userText!==S.userText){S.userText=Rm.userText;S.textAt=Rm.textAt;view=true}
+   if((Rm.setAt||0)>(S.setAt||0)&&Rm.settings){Object.assign(s,Rm.settings);S.setAt=Rm.setAt;view=true}
+   if(words!=null&&words!==Rm.userText&&words!==S.userText&&words!=='# my words'){S.userText=words;S.textAt=Date.now();view=true}}  // words.txt edited by hand on GitHub
+  LASTTXT=S.userText;LASTSET=setKey();localStorage.setItem(KEY,JSON.stringify(S));
+  await gh(GH+'/'+s.gistId,{method:'PATCH',body:JSON.stringify({files:files()})});
+  s.lastSync=Date.now();localStorage.setItem(KEY,JSON.stringify(S));
+  if(view){buildWords();render()}setSyncMsg('✓ Synced '+new Date().toLocaleString());if(!silent)toast('Synced ✓')}
+ catch(e){setSyncMsg('Sync failed: '+e.message);if(!silent)toast('Sync failed: '+e.message,'bad')}
+ finally{SYNCING=false}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&SYNCT){clearTimeout(SYNCT);syncGist(true)}});
+window.addEventListener('online',()=>{if(S.settings.gistToken&&S.settings.gistId)syncGist(true)});
+
+/* ---------- SETTINGS ---------- */
+R.settings=()=>`<section class="panel"><h3>☁️ Sync across devices</h3>
+<p class="mut" style="margin-top:0"><small>Keeps your word list, progress and study plan in one private file (<b>${GFILE}</b> + <b>words.txt</b>) in your free GitHub account, so phone and computer stay the same. You can also edit <b>words.txt</b> there directly. Works offline and catches up when you're back online.</small></p>
+<details><summary>How to get a token (once)</summary><ol class="mut" style="font-size:.88rem;padding-left:20px">
+<li>Sign in at github.com → your photo → <b>Settings</b> → <b>Developer settings</b> → <b>Personal access tokens</b> → <b>Tokens (classic)</b> → <b>Generate new token (classic)</b>.</li>
+<li>Note: “Žodžiai”, Expiration: <i>No expiration</i> (or 1 year), tick <b>only “gist”</b> → Generate.</li>
+<li>Copy the token (starts with <code>ghp_</code>) and paste it below on <b>each</b> device. The first device creates the sync file, and the others find it automatically.</li></ol></details>
+<input id="gt" class="inp" type="password" autocomplete="off" placeholder="GitHub token (ghp_…)" value="${h(S.settings.gistToken)}" style="margin-top:8px">
+<input id="gi" class="inp" autocomplete="off" placeholder="Sync file ID (found automatically)" value="${h(S.settings.gistId)}" style="margin-top:8px">
+<div class="row" style="margin-top:8px"><button class="btn pri" data-act="gsync">☁️ Save & sync now</button>${S.settings.gistToken?`<button class="btn" data-act="gforget">Disconnect this device</button>`:''}</div>
+<p class="mut" id="syncMsg" style="margin-bottom:0"><small>${h(SYNCMSG||(S.settings.lastSync?'Last synced '+new Date(S.settings.lastSync).toLocaleString():'Not connected'))}</small></p></section>
+<section class="panel"><h3>Theme</h3>${seg('theme',[['auto','Auto'],['light','Light'],['dark','Dark']])}</section>
+<section class="panel"><h3>Backup & move to another device</h3><p class="mut" style="margin-top:0"><small>Your progress is saved only on this device. To move it, download a backup here and restore it on the other device.</small></p>
+<div class="row"><button class="btn" data-act="bkexp">⬇️ Download backup</button><label class="btn">📂 Restore backup<input type="file" id="bkf" accept=".json,application/json" hidden></label></div>
+<div class="row" style="margin-top:10px"><button class="btn" style="color:var(--bad)" data-act="reset">Reset all progress</button></div></section>
+<section class="panel"><h3>Colour key</h3><p class="mut" style="margin-top:0"><small>Word types use the Montessori grammar colours and shapes, so each colour always means the same type. Nouns show their gender: <span class="chip g-m">♂ masc.</span> <span class="chip g-f">♀ fem.</span></small></p>
+<div class="chips">${POSLIST.map(p=>`<span class="chip pos-${p}"><i>${POS[p].i}</i>${POS[p].en} · ${POS[p].lt}</span>`).join('')}</div>
+<p class="mut"><small>Answers: <b style="color:var(--ok)">✓ green = correct</b>, <b style="color:var(--al)">≈ amber = almost</b>, <b style="color:var(--bad)">✗ red = wrong</b>, always shown with a symbol too, so you can tell them apart without relying on colour.</small></p></section>
+<section class="panel"><h3>About</h3><p class="mut" style="margin:0"><small>Žodžiai works fully offline. ${WORDS.filter(w=>w.core).length} hand-picked “top 25” words, a dictionary of ${LEX.length} words, plus your own list.<br>Dictionary meanings &amp; inflections: English Wiktionary (CC BY-SA 4.0) via kaikki.org. Frequency ranking: OpenSubtitles 2018 Lithuanian word list by Hermit Dave (FrequencyWords, CC BY-SA 4.0). Spaced repetition: words you mark hard (or get wrong) come back within minutes, and easy ones come back after days or weeks. 🔊 Listen buttons appear only if your device has a Lithuanian voice installed.</small></p></section>`;
+R.settings.after=()=>{$('#bkf').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const d=JSON.parse(rd.result);if(!d.progress||typeof d.userText!=='string')throw 0;if(!confirm('Replace everything on this device with this backup?'))return;S=Object.assign(JSON.parse(JSON.stringify(DEF)),d);S.settings=Object.assign({},DEF.settings,d.settings||{});save();applyTheme();buildWords();go('home');toast('Backup restored ✓')}catch(x){toast('That is not a valid backup file','bad')}};rd.readAsText(f)})};
+
+/* ============================== EVENTS ============================== */
+let LASTIN=null;
+document.addEventListener('focusin',e=>{if(e.target.matches('input.ans,input.inp,textarea'))LASTIN=e.target});
+document.addEventListener('pointerdown',e=>{if(e.target.closest('.ltkeys'))e.preventDefault()});
+const ACT={
+ go:el=>go(el.dataset.to),
+ set:el=>{S.settings[el.dataset.k]=el.dataset.v;save();if(el.dataset.k==='theme')applyTheme();if(el.dataset.k==='freqN')buildWords();render()},
+ cat:el=>{const c=S.settings.cats,p=el.dataset.p,i=c.indexOf(p);i<0?c.push(p):c.splice(i,1);save();render()},
+ catall:()=>{S.settings.cats=POSLIST.slice();save();render()},catnone:()=>{S.settings.cats=[];save();render()},
+ speak:(el,e)=>{e.stopPropagation();speak(el.dataset.t)},
+ key:el=>{const i=LASTIN;if(!i||i.disabled)return;const s=i.selectionStart??i.value.length,t=i.selectionEnd??s;i.value=i.value.slice(0,s)+el.dataset.k+i.value.slice(t);i.focus();i.setSelectionRange(s+1,s+1)},
+ flip:()=>fcFlip(),fcg:el=>fcGrade(+el.dataset.g),
+ mt:el=>mtTap(el),mtnew:()=>mtNew(),
+ wrcheck:()=>wrCheck(),wrskip:()=>wrCheck(true),wrnext:()=>wrNext(),wrg:el=>{grade(WR.w,+el.dataset.g);wrNext()},
+ qzstart:()=>qzStart(),qza:el=>qzAnswer(el.dataset.id),
+ sct:el=>scTap(+el.dataset.i),scrm:el=>scRemove(+el.dataset.i),scclear:()=>scClear(SC.hints),schint:()=>scHint(),screveal:()=>scReveal(),scnext:()=>scNext(),
+ fmcheck:()=>fmCheck(),fmskip:()=>fmCheck(true),fmnext:()=>fmNext(),
+ wlopen:el=>{WL.open=WL.open===el.dataset.id?null:el.dataset.id;wlDraw()},
+ wlset:(el,e)=>{e.stopPropagation();const w=BYID[WL.open];setBox(w,+el.dataset.b);toast('Saved — '+el.textContent.trim());wlDraw()},
+ ulsave:()=>{S.userText=$('#ul').value;save();buildWords();render();toast('List saved ✓ ('+REPORT.total+' words)')},
+ ulexp:()=>download('lithuanian-words.txt',S.userText),
+ qadd:()=>{const v=$('#qa').value.trim();if(!v)return;S.userText=S.userText.replace(/\s*$/,'\n')+v+'\n';save();buildWords();render();toast('Added: '+v)},
+ fixen:el=>{const n=+el.dataset.line,v=$('#fx'+n).value.trim();if(!v)return;const L=S.userText.split(/\r?\n/);L[n]=L[n].replace(/\s*$/,'')+' = '+v;S.userText=L.join('\n');save();buildWords();render();toast('Saved ✓')},
+ sync:()=>{S.settings.syncUrl=$('#su').value.trim();save();syncNow(false)},
+ tier:el=>{S.settings.freqFrom=+el.dataset.a;S.settings.freqTo=+el.dataset.b;save();buildWords();render()},
+ pcall:()=>{const n=parseInt($('#pall').value)||0;if(n<1)return;const pc={};POSLIST.forEach(p=>pc[p]=n);S.settings.perCat=pc;save();render()},
+ pcclear:()=>{S.settings.perCat={};save();render()},
+ gsync:()=>{S.settings.gistToken=$('#gt').value.trim();S.settings.gistId=$('#gi').value.trim();save();syncGist(false).then(()=>{const gi=$('#gi');if(gi)gi.value=S.settings.gistId})},
+ gforget:()=>{if(!confirm('Disconnect this device from sync? Your data stays on this device and in GitHub.'))return;S.settings.gistToken='';S.settings.gistId='';SYNCMSG='';save();render()},
+ bkexp:()=>download('zodziai-backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(S),'application/json'),
+ reset:()=>{if(confirm('Erase all learning progress? Your word list is kept.')){S.progress={};save();toast('Progress reset');render()}}
+};
+document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;const f=ACT[el.dataset.act];if(f)f(el,e)});
+document.addEventListener('keydown',e=>{const s=cur(),inInput=/INPUT|TEXTAREA|SELECT/.test(e.target.tagName);
+ if(e.key==='Enter'&&e.target.id==='wrIn'){e.preventDefault();wrEnter();return}
+ if(e.key==='Enter'&&e.target.id==='fmIn'){e.preventDefault();FM.state==='ask'?fmCheck():fmNext();return}
+ if(e.key==='Enter'&&e.target.id==='qa'){e.preventDefault();ACT.qadd();return}
+ if(inInput)return;
+ if(s==='cards'){if(e.key===' '||e.key==='Enter'){e.preventDefault();fcFlip()}else if(FC.flipped&&'1234'.includes(e.key))fcGrade(+e.key-1)}
+ if(s==='write'&&e.key==='Enter'&&WR.state!=='ask'){e.preventDefault();wrEnter()}
+ if(s==='forms'&&e.key==='Enter'&&FM.state!=='ask'){e.preventDefault();fmNext()}
+ if(s==='quiz'&&QZ.opts&&!QZ.lock&&'1234'.includes(e.key)){const o=QZ.opts[+e.key-1];if(o)qzAnswer(o.id)}});
+window.addEventListener('hashchange',render);
+
+/* ============================== VOICE, THEME, BOOT ============================== */
+let VOICE=null;
+function loadVoices(){if(!('speechSynthesis' in window))return;VOICE=speechSynthesis.getVoices().find(v=>/^lt/i.test(v.lang))||null;document.body.classList.toggle('has-voice',!!VOICE)}
+function speak(t){if(!VOICE)return;const u=new SpeechSynthesisUtterance(t);u.voice=VOICE;u.lang=VOICE.lang;u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}
+if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+const mq=matchMedia('(prefers-color-scheme: dark)');
+function applyTheme(){const t=S.settings.theme,d=t==='dark'||(t==='auto'&&mq.matches);document.documentElement.toggleAttribute('data-dark',d)}
+mq.addEventListener&&mq.addEventListener('change',applyTheme);
+applyTheme();buildWords();render();
+if(S.settings.gistToken&&navigator.onLine)syncGist(true);
+else if(S.settings.autoSync&&S.settings.syncUrl&&navigator.onLine)syncNow(true);
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>

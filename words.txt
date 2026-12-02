@@ -1,0 +1,12 @@
+# My Lithuanian words — one per line
+obuolys = apple
+kava = coffee
+arbata = tea
+duona
+pirkti
+miegoti
+keliauti
+laikrodis
+žalias
+langas, langai = window
+labas rytas = good morning
