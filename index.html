@@ -144,6 +144,7 @@ label input[type=number]{margin-left:4px}
 <header><div class="flag"></div><div class="hbar">
   <button class="icon-btn" id="back" data-act="go" data-to="home" aria-label="Home">←</button>
   <h1 id="title">Žodžiai</h1>
+  <button class="icon-btn" data-act="go" data-to="search" aria-label="Search">🔎</button>
   <button class="icon-btn" data-act="go" data-to="settings" aria-label="Settings">⚙️</button>
 </div></header>
 <main id="main"></main>
@@ -673,7 +674,8 @@ function go(s){if(cur()===s)render();else location.hash=s}
 /* ---------- HOME ---------- */
 R.home=()=>{const P=pool(),st=stats(P);const counts={};WORDS.forEach(w=>{if(w.en)counts[w.pos]=(counts[w.pos]||0)+1});
  const lg=[['b0','Again'],['b1','Hard'],['b2','Learning'],['b3','Good'],['b4','Known'],['b5','Mastered'],['bnew','New']];
- return `${REPORT.needEn.length?`<div class="banner" data-act="go" data-to="mylist">✏️ <b>${REPORT.needEn.length}</b> word(s) in your list need an English meaning — tap to add.</div>`:''}
+ return `<input id="hsQ" class="inp" type="search" placeholder="🔎 Search a word in English or Lithuanian" autocomplete="off" autocapitalize="off" spellcheck="false" style="margin-bottom:14px">
+ ${REPORT.needEn.length?`<div class="banner" data-act="go" data-to="mylist">✏️ <b>${REPORT.needEn.length}</b> word(s) in your list need an English meaning — tap to add.</div>`:''}
  <section class="panel"><div class="stat-row"><div><b>${P.length}</b><span>words in deck</span></div><div><b>${st.due}</b><span>due to review</span></div><div><b>${st.learned}</b><span>learned</span></div></div>
  <div class="mbar">${st.boxes.map((n,i)=>n?`<i class="b${i}" style="flex:${n}"></i>`:'').join('')}${st.fresh?`<i class="bnew" style="flex:${st.fresh}"></i>`:''}</div>
  <div class="legend">${lg.map(([c,l])=>`<span style="--d:var(--${c==='bnew'?'bn':c})">${l}</span>`).join('')}</div></section>
@@ -820,6 +822,40 @@ function wlDraw(){const q=fold($('#wlQ').value||''),p=$('#wlP').value;let html='
   ${open?`<div class="wx">${chips(w)} ${spk(w.lt)}${formsTable(w)}<p class="mut" style="margin:8px 0 4px"><small>How hard is this word for me?</small></p><div class="row"><button class="gbtn g0" data-act="wlset" data-b="0">😣 Hard</button><button class="gbtn g1" data-act="wlset" data-b="2">🤔 Medium</button><button class="gbtn g2" data-act="wlset" data-b="4">🙂 Easy</button><button class="gbtn g3" data-act="wlset" data-b="5">😎 Known</button></div></div>`:''}</div>`}
  $('#wlL').innerHTML=html||'<div class="empty">No matches</div>'}
 
+/* ---------- SEARCH (deck words + the whole dictionary) → flashcard ---------- */
+TITLES.search='Search';
+let SR={q:'',sel:null,side:'lt',flipped:false},SRIDX=null,SRBY=new Map();
+R.home.after=()=>{$('#hsQ').addEventListener('input',e=>{SR.q=e.target.value;SR.sel=null;go('search')})};
+/* Index built once per WORDS rebuild: deck words first, then dictionary words not already in the deck. Keys pre-folded so typing stays fast. */
+function srIndex(){if(SRIDX&&SRIDX.words===WORDS)return SRIDX.list;const list=[];SRBY=new Map();
+ const add=w=>{if(!w.en||SRBY.has(w.id))return;SRBY.set(w.id,w);
+  list.push({w,lt:[...new Set([w.lt].concat(w.f||[]).filter(x=>x&&x!=='?').map(fold))],ev:enVariants(w.en).map(fold),en:' '+fold(w.en)})};
+ WORDS.forEach(add);
+ LEX.forEach(e=>add({lt:e.lt,pos:e.pos,en:e.en,f:e.f,g:e.g,rank:e.rank,id:e.pos+':'+e.lt,lex:true}));
+ SRIDX={words:WORDS,list};return list}
+/* score: 0 exact Lithuanian (any form) · .5 exact English meaning · 1 Lithuanian prefix · 2 English word starts with it · 3/4 anywhere inside */
+function srFind(q){const qf=fold(q);if(!qf)return[];const out=[];
+ for(const e of srIndex()){let s;
+  if(e.lt.includes(qf))s=0;else if(e.ev.includes(qf))s=.5;else if(e.lt.some(x=>x.startsWith(qf)))s=1;
+  else if(e.en.includes(' '+qf))s=2;else if(e.lt.some(x=>x.includes(qf)))s=3;else if(e.en.includes(qf))s=4;else continue;
+  out.push({w:e.w,s})}
+ return out.sort((a,b)=>a.s-b.s||(a.w.lex?1:0)-(b.w.lex?1:0)||(a.w.rank||1e9)-(b.w.rank||1e9)).slice(0,60)}
+R.search=()=>`<input id="srQ" class="inp" type="search" placeholder="🔎 English or Lithuanian…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" value="${h(SR.q)}">${ltKeys()}
+<div id="srC"></div><div id="srL"></div>`;
+R.search.after=()=>{const i=$('#srQ');i.addEventListener('input',()=>{SR.q=i.value;SR.sel=null;srDraw()});
+ i.focus();i.setSelectionRange(i.value.length,i.value.length);srDraw()};
+function srOpen(id,side){SR.sel=id;SR.side=side;SR.flipped=false;srDraw();window.scrollTo(0,0)}
+function srDraw(){const res=srFind(SR.q),w=SR.sel&&SRBY.get(SR.sel);
+ if(w){const b=box(w),front=SR.side==='en'?faceEn(w):faceLt(w),back=SR.side==='en'?faceLt(w):faceEn(w);
+  $('#srC').innerHTML=`<div class="card-wrap" style="margin-top:10px"><div class="card pos-${w.pos}${SR.flipped?' flipped':''}" id="srCard" data-act="srflip"><div class="face front">${front}</div><div class="face back">${back}</div></div></div>
+  <p class="hint">Tap the card to flip</p>
+  <div class="row" style="justify-content:center;margin-bottom:14px">${w.lex?'<span class="chip">dictionary word (not in your deck)</span>':b<0?'<span class="chip">new word</span>':`<span class="chip" style="--c:var(--b${b})">level ${b}/5</span>`}
+  ${w.user?'<span class="chip">📝 in my list</span>':`<button class="btn" data-act="sradd">📝 Add to my list</button>`}<button class="btn" data-act="srclose">✕ Close</button></div>`}
+ else $('#srC').innerHTML='';
+ $('#srL').innerHTML=!fold(SR.q)?'<p class="empty">Type a word in English or Lithuanian.<br><small>Diacritics are optional: “zodis” finds “žodis”.</small></p>'
+  :res.length?res.map(({w,s})=>{const b=box(w);return `<div class="wrow pos-${w.pos}" data-act="sropen" data-id="${h(w.id)}" data-side="${s===.5||s===2||s===4?'en':'lt'}"><div class="top"><span class="dot" style="background:var(--${b<0?'bn':'b'+b})"></span><span class="lt">${h(w.lt)}${w.user?' <small title="in my list">📝</small>':''}${w.rank?` <small class="mut" title="frequency rank">#${w.rank}</small>`:''}</span><span class="en">${h(w.en)}</span></div></div>`}).join('')
+  :'<div class="empty">No matches</div>'}
+
 /* ---------- MY LIST ---------- */
 R.mylist=()=>{const r=REPORT;return `
 ${r.needEn.length?`<section class="panel" style="border-color:var(--al)"><h3>✏️ Add the English meaning</h3>${r.needEn.map(w=>`<div class="row" style="margin-bottom:6px"><b style="min-width:110px">${h(w.lt)}</b><input class="inp" style="flex:1" id="fx${w.line}" placeholder="meaning in English"><button class="btn" data-act="fixen" data-line="${w.line}">Save</button></div>`).join('')}</section>`:''}
@@ -945,7 +981,10 @@ const ACT={
  cat:el=>{const c=S.settings.cats,p=el.dataset.p,i=c.indexOf(p);i<0?c.push(p):c.splice(i,1);save();render()},
  catall:()=>{S.settings.cats=POSLIST.slice();save();render()},catnone:()=>{S.settings.cats=[];save();render()},
  speak:(el,e)=>{e.stopPropagation();speak(el.dataset.t)},
- key:el=>{const i=LASTIN;if(!i||i.disabled)return;const s=i.selectionStart??i.value.length,t=i.selectionEnd??s;i.value=i.value.slice(0,s)+el.dataset.k+i.value.slice(t);i.focus();i.setSelectionRange(s+1,s+1)},
+ key:el=>{const i=LASTIN;if(!i||i.disabled)return;const s=i.selectionStart??i.value.length,t=i.selectionEnd??s;i.value=i.value.slice(0,s)+el.dataset.k+i.value.slice(t);i.focus();i.setSelectionRange(s+1,s+1);i.dispatchEvent(new Event('input',{bubbles:true}))},
+ sropen:el=>srOpen(el.dataset.id,el.dataset.side),srclose:()=>{SR.sel=null;srDraw()},
+ srflip:()=>{SR.flipped=!SR.flipped;$('#srCard').classList.toggle('flipped',SR.flipped)},
+ sradd:()=>{const w=SRBY.get(SR.sel);if(!w)return;S.userText=S.userText.replace(/\s*$/,'\n')+w.lt+' ('+w.pos+')\n';save();buildWords();srDraw();toast('Added: '+w.lt)},
  flip:()=>fcFlip(),fcg:el=>fcGrade(+el.dataset.g),
  mt:el=>mtTap(el),mtnew:()=>mtNew(),
  wrcheck:()=>wrCheck(),wrskip:()=>wrCheck(true),wrnext:()=>wrNext(),wrg:el=>{grade(WR.w,+el.dataset.g);wrNext()},
@@ -972,6 +1011,8 @@ document.addEventListener('keydown',e=>{const s=cur(),inInput=/INPUT|TEXTAREA|SE
  if(e.key==='Enter'&&e.target.id==='wrIn'){e.preventDefault();wrEnter();return}
  if(e.key==='Enter'&&e.target.id==='fmIn'){e.preventDefault();FM.state==='ask'?fmCheck():fmNext();return}
  if(e.key==='Enter'&&e.target.id==='qa'){e.preventDefault();ACT.qadd();return}
+ if(e.key==='Enter'&&e.target.id==='srQ'){e.preventDefault();const r=$('#srL .wrow');if(r)ACT.sropen(r);return}
+ if(s==='search'&&SR.sel&&!inInput&&(e.key===' '||e.key==='Enter')){e.preventDefault();ACT.srflip();return}
  if(inInput)return;
  if(s==='cards'){if(e.key===' '||e.key==='Enter'){e.preventDefault();fcFlip()}else if(FC.flipped&&'1234'.includes(e.key))fcGrade(+e.key-1)}
  if(s==='write'&&e.key==='Enter'&&WR.state!=='ask'){e.preventDefault();wrEnter()}
